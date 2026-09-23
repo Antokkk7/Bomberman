@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://be3oiobco2m28"]
 
 [ext_resource type="Script" uid="uid://chswqwjbvqv2t" path="res://Menu/menu.gd" id="1_rwxi6"]
+[ext_resource type="PackedScene" uid="uid://1rnqhquuj66l" path="res://Personnage/personnagePreview.tscn" id="2_ihied"]
+[ext_resource type="Script" uid="uid://be4df0nyutcso" path="res://Personnage/personnage_preview.gd" id="3_raj00"]
 
 [node name="Control" type="Control" unique_id=588401196]
 layout_mode = 3
@@ -48,6 +50,11 @@ offset_top = 474.0
 offset_right = 623.0
 offset_bottom = 505.0
 text = "Quit Game"
+
+[node name="Personnage2D" parent="." unique_id=219753929 instance=ExtResource("2_ihied")]
+position = Vector2(265, 488)
+scale = Vector2(5, 5)
+script = ExtResource("3_raj00")
 
 [connection signal="pressed" from="SoloButton" to="." method="_on_solo_button_pressed"]
 [connection signal="pressed" from="MultiplayerButton" to="." method="_on_multiplayer_button_pressed"]

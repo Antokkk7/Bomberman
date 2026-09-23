@@ -6,8 +6,9 @@
 height = 52.0
 
 [sub_resource type="Animation" id="Animation_c41ao"]
-resource_name = "BomberBombe"
+resource_name = "BomberBombePreview"
 length = 0.9
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -38,7 +39,7 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8dddn"]
 _data = {
-&"BomberBombe": SubResource("Animation_c41ao"),
+&"BomberBombePreview": SubResource("Animation_c41ao"),
 &"RESET": SubResource("Animation_p83g0")
 }
 
