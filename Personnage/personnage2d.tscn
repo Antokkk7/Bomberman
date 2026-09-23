@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://1rnqhquuj66l"]
+
+[ext_resource type="Texture2D" uid="uid://dlsk42w2xr7gv" path="res://Assets/sprites2D/bomberBombe.png" id="1_c41ao"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ratbt"]
+height = 52.0
+
+[sub_resource type="Animation" id="Animation_c41ao"]
+resource_name = "BomberBombe"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 5, 10, 15]
+}
+
+[sub_resource type="Animation" id="Animation_p83g0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8dddn"]
+_data = {
+&"BomberBombe": SubResource("Animation_c41ao"),
+&"RESET": SubResource("Animation_p83g0")
+}
+
+[node name="Personnage2D" type="CharacterBody2D" unique_id=219753929]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1549575259]
+position = Vector2(-1, 14)
+scale = Vector2(1, 0.8399988)
+shape = SubResource("CapsuleShape2D_ratbt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1010242943]
+texture = ExtResource("1_c41ao")
+hframes = 5
+vframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=1048653221]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_8dddn")

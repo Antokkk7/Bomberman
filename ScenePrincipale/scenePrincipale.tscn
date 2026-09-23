@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dimehy5in2va0" path="res://bombe/bombe.tscn" id="1_xyi56"]
 [ext_resource type="PackedScene" uid="uid://joly2qe1hjw1" path="res://Monstres/monstres.tscn" id="2_djhn0"]
 [ext_resource type="PackedScene" uid="uid://ms1mv6mjb153" path="res://Personnage/personnage.tscn" id="3_ttt0k"]
+[ext_resource type="PackedScene" uid="uid://1rnqhquuj66l" path="res://Personnage/personnage2d.tscn" id="4_k4nw0"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_djhn0"]
 vertices = PackedVector3Array(-0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5)
@@ -39,3 +40,5 @@ navigation_mesh = SubResource("NavigationMesh_djhn0")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=648617021]
 transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0)
 mesh = SubResource("PlaneMesh_djhn0")
+
+[node name="Personnage2D" parent="." unique_id=219753929 instance=ExtResource("4_k4nw0")]
