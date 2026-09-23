@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://clk67m4lk5eyi"]
 
 [ext_resource type="PackedScene" uid="uid://dimehy5in2va0" path="res://bombe/bombe.tscn" id="1_xyi56"]
+[ext_resource type="PackedScene" uid="uid://joly2qe1hjw1" path="res://Monstres/monstres.tscn" id="2_djhn0"]
 
 [node name="Node3D" type="Node3D" unique_id=340815806]
 
@@ -14,3 +15,5 @@ fov = 135.0
 
 [node name="Area3D" parent="." unique_id=1992959077 instance=ExtResource("1_xyi56")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="Monstres" parent="." unique_id=1819894964 instance=ExtResource("2_djhn0")]
