@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://be3oiobco2m28"]
+
+[ext_resource type="Script" uid="uid://chswqwjbvqv2t" path="res://Menu/menu.gd" id="1_rwxi6"]
+
+[node name="Control" type="Control" unique_id=588401196]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rwxi6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1241148673]
+layout_mode = 0
+offset_right = 1150.0
+offset_bottom = 647.0
+color = Color(0.85490197, 0.78431374, 0.6745098, 1)
+
+[node name="MenuLabel" type="Label" parent="." unique_id=1459050127]
+layout_mode = 0
+offset_left = 537.0
+offset_top = 204.0
+offset_right = 624.0
+offset_bottom = 227.0
+text = "Start Menu"
+
+[node name="SoloButton" type="Button" parent="." unique_id=1992084094]
+layout_mode = 0
+offset_left = 555.0
+offset_top = 294.0
+offset_right = 601.0
+offset_bottom = 325.0
+text = "Solo"
+
+[node name="MultiplayerButton" type="Button" parent="." unique_id=1693892106]
+layout_mode = 0
+offset_left = 530.0
+offset_top = 377.0
+offset_right = 627.0
+offset_bottom = 408.0
+text = "Multiplayer"
+
+[node name="QuitGameButton" type="Button" parent="." unique_id=1417772706]
+layout_mode = 0
+offset_left = 531.0
+offset_top = 474.0
+offset_right = 623.0
+offset_bottom = 505.0
+text = "Quit Game"
+
+[connection signal="pressed" from="SoloButton" to="." method="_on_solo_button_pressed"]
+[connection signal="pressed" from="MultiplayerButton" to="." method="_on_multiplayer_button_pressed"]
+[connection signal="pressed" from="QuitGameButton" to="." method="_on_quit_game_button_pressed"]
+[connection signal="pressed" from="QuitGameButton" to="." method="_on_quit_button_pressed"]

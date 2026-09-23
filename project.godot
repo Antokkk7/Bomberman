@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="bomberman"
-run/main_scene="uid://clk67m4lk5eyi"
+run/main_scene="uid://be3oiobco2m28"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 

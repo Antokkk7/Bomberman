@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://dfhuhmcwh8nb5"]
+
+[ext_resource type="Texture2D" uid="uid://cp37mt1k0e6e8" path="res://images/keyboard_key_z.png" id="1_hsbct"]
+[ext_resource type="Script" uid="uid://c1pafuquba1uk" path="res://MultiplayerMenu/multiplayer_menu.gd" id="1_k1g52"]
+[ext_resource type="Texture2D" uid="uid://hy0tvewqi015" path="res://images/keyboard_key_q.png" id="2_k1g52"]
+[ext_resource type="Texture2D" uid="uid://dq6pv85tnp8oe" path="res://images/keyboard_key_s.png" id="3_n2v6k"]
+[ext_resource type="Texture2D" uid="uid://rxk8xnagxtey" path="res://images/keyboard_key_d.png" id="4_j21h8"]
+[ext_resource type="Texture2D" uid="uid://dcx8dolpa0cif" path="res://images/keyboard_key_up.png" id="5_wl30u"]
+[ext_resource type="Texture2D" uid="uid://cf2c8ypeoamup" path="res://images/keyboard_key_down.png" id="6_8up4f"]
+[ext_resource type="Texture2D" uid="uid://bosgwuchkcyku" path="res://images/keyboard_key_left.png" id="7_s53wb"]
+[ext_resource type="Texture2D" uid="uid://bo5ke2kfaxgsg" path="res://images/keyboard_key_right.png" id="8_2s4o8"]
+[ext_resource type="Texture2D" uid="uid://5eruser5ojkm" path="res://images/keyboard_key_a.png" id="9_tvuqx"]
+[ext_resource type="Texture2D" uid="uid://bgjdp7pgid7pn" path="res://images/keyboard_key_enter.png" id="10_4fqtd"]
+
+[node name="MultiplayerMenu" type="Control" unique_id=1322137875]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k1g52")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=866756508]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 650.0
+color = Color(0.8928464, 0.77833706, 0.668726, 1)
+
+[node name="MultiplayerMenu" type="Label" parent="." unique_id=292536618]
+layout_mode = 0
+offset_left = 511.0
+offset_top = 112.0
+offset_right = 649.0
+offset_bottom = 135.0
+text = "Multiplayer Menu"
+
+[node name="Player1" type="Label" parent="." unique_id=709288192]
+layout_mode = 0
+offset_left = 895.0
+offset_top = 175.0
+offset_right = 1033.0
+offset_bottom = 198.0
+text = "Player 2"
+
+[node name="Z" type="Button" parent="Player1" unique_id=1637055482]
+layout_mode = 0
+offset_left = -689.0
+offset_top = 67.000015
+offset_right = -553.0
+offset_bottom = 203.00002
+scale = Vector2(0.9868421, 0.97730803)
+icon = ExtResource("1_hsbct")
+
+[node name="Q" type="Button" parent="Player1" unique_id=935726268]
+layout_mode = 0
+offset_left = -825.0
+offset_top = 200.0
+offset_right = -689.0
+offset_bottom = 336.0
+icon = ExtResource("2_k1g52")
+
+[node name="S" type="Button" parent="Player1" unique_id=2065479966]
+layout_mode = 0
+offset_left = -689.0
+offset_top = 200.0
+offset_right = -553.0
+offset_bottom = 336.0
+icon = ExtResource("3_n2v6k")
+
+[node name="D" type="Button" parent="Player1" unique_id=586595735]
+layout_mode = 0
+offset_left = -555.0
+offset_top = 200.0
+offset_right = -419.0
+offset_bottom = 336.0
+icon = ExtResource("4_j21h8")
+
+[node name="A" type="Button" parent="Player1" unique_id=947912779]
+layout_mode = 0
+offset_left = -825.0
+offset_top = 67.0
+offset_right = -689.0
+offset_bottom = 203.0
+icon = ExtResource("9_tvuqx")
+
+[node name="Player2" type="Label" parent="." unique_id=325103614]
+layout_mode = 0
+offset_left = 206.0
+offset_top = 175.0
+offset_right = 344.0
+offset_bottom = 198.0
+text = "Player 1"
+
+[node name="UpArrow" type="Button" parent="Player2" unique_id=1127758386]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 67.0
+offset_right = 739.0
+offset_bottom = 203.0
+icon = ExtResource("5_wl30u")
+
+[node name="DownArrow" type="Button" parent="Player2" unique_id=2123752768]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 200.0
+offset_right = 739.0
+offset_bottom = 336.0
+icon = ExtResource("6_8up4f")
+
+[node name="LeftArrow" type="Button" parent="Player2" unique_id=299913192]
+layout_mode = 0
+offset_left = 469.0
+offset_top = 200.0
+offset_right = 605.0
+offset_bottom = 336.0
+icon = ExtResource("7_s53wb")
+
+[node name="RightArrow" type="Button" parent="Player2" unique_id=553151039]
+layout_mode = 0
+offset_left = 739.0
+offset_top = 200.0
+offset_right = 875.0
+offset_bottom = 336.0
+icon = ExtResource("8_2s4o8")
+
+[node name="Enter" type="Button" parent="Player2" unique_id=1225379647]
+layout_mode = 0
+offset_left = 739.0
+offset_top = 67.0
+offset_right = 875.0
+offset_bottom = 203.0
+icon = ExtResource("10_4fqtd")
