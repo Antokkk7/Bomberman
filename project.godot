@@ -15,6 +15,12 @@ run/main_scene="uid://be3oiobco2m28"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[global_group]
+
+joueur=""
+bombe=""
+monstre=""
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

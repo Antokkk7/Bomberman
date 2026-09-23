@@ -5,9 +5,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q7wfw"]
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_x4h3e"]
-
-[node name="Monstres" type="CharacterBody3D" unique_id=1819894964]
+[node name="Monstres" type="CharacterBody3D" unique_id=1819894964 groups=["monstre"]]
 transform = Transform3D(1.9106853e-15, 4.3711385e-08, -0.99999994, 0.9999999, -4.3711385e-08, 0, -4.3711385e-08, -0.99999994, -4.3711385e-08, 0, 0, 0)
 script = ExtResource("1_5voum")
 
@@ -18,5 +16,4 @@ shape = SubResource("CapsuleShape3D_q7wfw")
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.3, 0)
 mesh = ExtResource("1_x4h3e")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=381578163]
-navigation_mesh = SubResource("NavigationMesh_x4h3e")
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1172031413]
