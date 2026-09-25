@@ -1,7 +1,7 @@
 class_name Level
 extends Node3D
 
-# le terrain du bomberman en 3D
+# le terrain du bomberman en  3D
 # grille de base : Vector2i(x, y), (0,0) = en haut a gauche
 # x va vers +X et y vers +Z (jsp pourquoi mais ca marche comme ca)
 # tout est centre sur le node Level, du coup si on bouge/scale le node
