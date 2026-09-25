@@ -4,9 +4,12 @@
 
 [sub_resource type="SphereMesh" id="SphereMesh_mpodx"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mpodx"]
+albedo_color = Color(0, 0, 0, 1)
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_qy0pg"]
 
-[node name="Area3D" type="Area3D" unique_id=1992959077]
+[node name="bombe" type="Area3D" unique_id=1992959077]
 script = ExtResource("1_mpodx")
 
 [node name="bomb_timer" type="Timer" parent="." unique_id=1267892425]
@@ -16,6 +19,7 @@ one_shot = true
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1473702359]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 mesh = SubResource("SphereMesh_mpodx")
+surface_material_override/0 = SubResource("StandardMaterial3D_mpodx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=890342733]
 shape = SubResource("SphereShape3D_qy0pg")

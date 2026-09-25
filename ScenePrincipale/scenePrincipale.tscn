@@ -24,7 +24,7 @@ fov = 120.0
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=182220231]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2, 0)
 
-[node name="Area3D" parent="." unique_id=1992959077 groups=["bombe"] instance=ExtResource("1_xyi56")]
+[node name="Bombes" parent="." unique_id=1992959077 groups=["bombe"] instance=ExtResource("1_xyi56")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 visible = false
 

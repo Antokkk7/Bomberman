@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://brl350oaydq6x"
-path="res://.godot/imported/Arc & textures.obj-3c994597dca4d6baac2b7ad35539aa4b.mesh"
+path="res://.godot/imported/Arc & textures.obj-c5c42b6942472492fecca26e6c7a4006.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Arc & textures.obj-3c994597dca4d6baac2b7ad35539aa4b.mesh"]
+files=["res://.godot/imported/Arc & textures.obj-c5c42b6942472492fecca26e6c7a4006.mesh"]
 
-source_file="res://Assets/sprites3D/Arc & textures.obj"
-dest_files=["res://.godot/imported/Arc & textures.obj-3c994597dca4d6baac2b7ad35539aa4b.mesh", "res://.godot/imported/Arc & textures.obj-3c994597dca4d6baac2b7ad35539aa4b.mesh"]
+source_file="res://assets/sprites3D/Arc & textures.obj"
+dest_files=["res://.godot/imported/Arc & textures.obj-c5c42b6942472492fecca26e6c7a4006.mesh", "res://.godot/imported/Arc & textures.obj-c5c42b6942472492fecca26e6c7a4006.mesh"]
 
 [params]
 
