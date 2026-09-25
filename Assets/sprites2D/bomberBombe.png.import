@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlsk42w2xr7gv"
-path="res://.godot/imported/bomberBombe.png-ecdf066b77fb6b1e4ce28a404b94b7b9.ctex"
+path="res://.godot/imported/bomberBombe.png-f6fc788180c2fd7be8e6e58aec9fa7b5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites2D/bomberBombe.png"
-dest_files=["res://.godot/imported/bomberBombe.png-ecdf066b77fb6b1e4ce28a404b94b7b9.ctex"]
+source_file="res://Assets/sprites2D/bomberBombe.png"
+dest_files=["res://.godot/imported/bomberBombe.png-f6fc788180c2fd7be8e6e58aec9fa7b5.ctex"]
 
 [params]
 
