@@ -15,7 +15,7 @@
 	"nodes":[
 		{
 			"mesh":0,
-			"name":"Glorp",
+			"name":"glorp",
 			"translation":[
 				-0.00011453554907348007,
 				0.35751810669898987,
@@ -48,7 +48,7 @@
 					}
 				}
 			],
-			"name":"GlorpWalk",
+			"name":"glorpAtak",
 			"samplers":[
 				{
 					"input":4,
@@ -64,6 +64,92 @@
 					"input":7,
 					"interpolation":"STEP",
 					"output":8
+				}
+			]
+		},
+		{
+			"channels":[
+				{
+					"sampler":0,
+					"target":{
+						"node":0,
+						"path":"translation"
+					}
+				},
+				{
+					"sampler":1,
+					"target":{
+						"node":0,
+						"path":"rotation"
+					}
+				},
+				{
+					"sampler":2,
+					"target":{
+						"node":0,
+						"path":"scale"
+					}
+				}
+			],
+			"name":"glorpIdle",
+			"samplers":[
+				{
+					"input":4,
+					"interpolation":"LINEAR",
+					"output":9
+				},
+				{
+					"input":4,
+					"interpolation":"LINEAR",
+					"output":10
+				},
+				{
+					"input":7,
+					"interpolation":"STEP",
+					"output":8
+				}
+			]
+		},
+		{
+			"channels":[
+				{
+					"sampler":0,
+					"target":{
+						"node":0,
+						"path":"translation"
+					}
+				},
+				{
+					"sampler":1,
+					"target":{
+						"node":0,
+						"path":"rotation"
+					}
+				},
+				{
+					"sampler":2,
+					"target":{
+						"node":0,
+						"path":"scale"
+					}
+				}
+			],
+			"name":"glorpWalk",
+			"samplers":[
+				{
+					"input":4,
+					"interpolation":"LINEAR",
+					"output":11
+				},
+				{
+					"input":4,
+					"interpolation":"LINEAR",
+					"output":12
+				},
+				{
+					"input":7,
+					"interpolation":"STEP",
+					"output":13
 				}
 			]
 		}
@@ -83,7 +169,7 @@
 	],
 	"meshes":[
 		{
-			"name":"Cube.008",
+			"name":"Cube.003",
 			"primitives":[
 				{
 					"attributes":{
@@ -186,6 +272,36 @@
 			"componentType":5126,
 			"count":2,
 			"type":"VEC3"
+		},
+		{
+			"bufferView":9,
+			"componentType":5126,
+			"count":41,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":10,
+			"componentType":5126,
+			"count":41,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":11,
+			"componentType":5126,
+			"count":41,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":12,
+			"componentType":5126,
+			"count":41,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":13,
+			"componentType":5126,
+			"count":2,
+			"type":"VEC3"
 		}
 	],
 	"bufferViews":[
@@ -237,6 +353,31 @@
 			"buffer":0,
 			"byteLength":24,
 			"byteOffset":16392
+		},
+		{
+			"buffer":0,
+			"byteLength":492,
+			"byteOffset":16416
+		},
+		{
+			"buffer":0,
+			"byteLength":656,
+			"byteOffset":16908
+		},
+		{
+			"buffer":0,
+			"byteLength":492,
+			"byteOffset":17564
+		},
+		{
+			"buffer":0,
+			"byteLength":656,
+			"byteOffset":18056
+		},
+		{
+			"buffer":0,
+			"byteLength":24,
+			"byteOffset":18712
 		}
 	],
 	"samplers":[
@@ -247,8 +388,8 @@
 	],
 	"buffers":[
 		{
-			"byteLength":16416,
-			"uri":"glorpAnim.bin"
+			"byteLength":18736,
+			"uri":"glorpAnimv.bin"
 		}
 	]
 }

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dg7lcf1fvo3rl"
-path="res://.godot/imported/glorpAnim.gltf-47755494a7004850609358fd874c538a.scn"
+uid="uid://darri0bf5u6sf"
+path="res://.godot/imported/glorpAnimv.gltf-0768e18cab1acc0cb0eaf8d0bc1f9a8d.scn"
 
 [deps]
 
-source_file="res://Monstres/mesh/glorpAnim.gltf"
-dest_files=["res://.godot/imported/glorpAnim.gltf-47755494a7004850609358fd874c538a.scn"]
+source_file="res://Monstres/mesh/glorpAnimv.gltf"
+dest_files=["res://.godot/imported/glorpAnimv.gltf-0768e18cab1acc0cb0eaf8d0bc1f9a8d.scn"]
 
 [params]
 
