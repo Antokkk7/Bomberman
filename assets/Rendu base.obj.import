@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dh6ixtwaivec3"
-path="res://.godot/imported/Rendu base.obj-423e9de1cafb3ef234df1edb3e8f175c.mesh"
+path="res://.godot/imported/Rendu base.obj-bbf700d96df6d58eabe0f64b2175c1a1.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Rendu base.obj-423e9de1cafb3ef234df1edb3e8f175c.mesh"]
+files=["res://.godot/imported/Rendu base.obj-bbf700d96df6d58eabe0f64b2175c1a1.mesh"]
 
-source_file="res://Assets/Rendu base.obj"
-dest_files=["res://.godot/imported/Rendu base.obj-423e9de1cafb3ef234df1edb3e8f175c.mesh", "res://.godot/imported/Rendu base.obj-423e9de1cafb3ef234df1edb3e8f175c.mesh"]
+source_file="res://assets/Rendu base.obj"
+dest_files=["res://.godot/imported/Rendu base.obj-bbf700d96df6d58eabe0f64b2175c1a1.mesh", "res://.godot/imported/Rendu base.obj-bbf700d96df6d58eabe0f64b2175c1a1.mesh"]
 
 [params]
 

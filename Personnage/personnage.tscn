@@ -1,14 +1,19 @@
 [gd_scene format=3 uid="uid://ms1mv6mjb153"]
 
-[ext_resource type="ArrayMesh" uid="uid://dh6ixtwaivec3" path="res://Assets/Rendu base.obj" id="1_eb8el"]
+[ext_resource type="Script" uid="uid://djb4hmfdok4q" path="res://Personnage/personnage.gd" id="1_eb8el"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_miv12"]
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_miv12"]
+custom_aabb = AABB(10, 0, 0, 10, 0, 0)
+radius = 4.855
+height = 33.982
+
 [node name="Personnage" type="CharacterBody3D" unique_id=1629226425]
+script = ExtResource("1_eb8el")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1669155858]
 shape = SubResource("CapsuleShape3D_miv12")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=699172023]
-transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, 0)
-mesh = ExtResource("1_eb8el")
+mesh = SubResource("CapsuleMesh_miv12")
