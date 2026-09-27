@@ -62,4 +62,4 @@ func check_ready():
 
 	# Les deux joueurs sont prêts
 	if player1_ready and player2_ready:
-		get_tree().change_scene_to_file("res://ScenePrincipale/scenePrincipale.tscn")
+		get_tree().change_scene_to_file("res://level/level_blocs.tscn")
