@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bhfcs3wdro1bb"
-path="res://.godot/imported/bomber.glb-74f52d2a746050f48ac39b5188d6275d.scn"
+uid="uid://cpl62x3u7euff"
+path="res://.godot/imported/bomberMan.glb-196f49c0f937f6495d29f075578940ca.scn"
 
 [deps]
 
-source_file="res://Personnage/mesh/bomber.glb"
-dest_files=["res://.godot/imported/bomber.glb-74f52d2a746050f48ac39b5188d6275d.scn"]
+source_file="res://Personnage/mesh/bomberMan.glb"
+dest_files=["res://.godot/imported/bomberMan.glb-196f49c0f937f6495d29f075578940ca.scn"]
 
 [params]
 
