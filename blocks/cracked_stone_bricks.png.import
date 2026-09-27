@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8kk2xu32n4xl"
-path="res://.godot/imported/monstreArc.png-74570c70ad5fc539cf7d368dada509cf.ctex"
+uid="uid://de5kxl6jsil5r"
+path="res://.godot/imported/cracked_stone_bricks.png-c4ce87c64ca79749bc7aa7af652606e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites3D/textures/monstreArc.png"
-dest_files=["res://.godot/imported/monstreArc.png-74570c70ad5fc539cf7d368dada509cf.ctex"]
+source_file="res://blocks/cracked_stone_bricks.png"
+dest_files=["res://.godot/imported/cracked_stone_bricks.png-c4ce87c64ca79749bc7aa7af652606e5.ctex"]
 
 [params]
 

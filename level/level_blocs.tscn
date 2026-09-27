@@ -1,22 +1,24 @@
 [gd_scene format=3 uid="uid://dvuwgvwr71vs4"]
 
 [ext_resource type="Script" uid="uid://dunpkiswlnqmp" path="res://level/level_blocs.gd" id="1"]
-[ext_resource type="PackedScene" path="res://blocks/destructible_block.tscn" id="block"]
-[ext_resource type="PackedScene" path="res://blocks/wall_block.tscn" id="wall"]
+[ext_resource type="Texture2D" uid="uid://dxpqiu1mhf8vo" path="res://level/moss_block.png" id="3_djpno"]
+[ext_resource type="PackedScene" uid="uid://dwm4asr65rkks" path="res://blocks/destructible_block.tscn" id="block"]
+[ext_resource type="PackedScene" uid="uid://crl7a0lkgagdv" path="res://blocks/wall_block.tscn" id="wall"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_base"]
 size = Vector3(20, 0.3, 16)
 
 [sub_resource type="StandardMaterial3D" id="Mat_base"]
-albedo_color = Color(0.168627, 0.168627, 0.2, 1)
+albedo_texture = ExtResource("3_djpno")
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
 size = Vector3(19, 0.1, 15)
 
 [sub_resource type="StandardMaterial3D" id="Mat_floor"]
-albedo_color = Color(0.372549, 0.619608, 0.290196, 1)
-roughness = 0.9
+shading_mode = 0
+albedo_texture = ExtResource("3_djpno")
+heightmap_enabled = true
 
 [sub_resource type="BoxShape3D" id="Shape_floor"]
 size = Vector3(19, 0.5, 15)
@@ -30,7 +32,7 @@ mesh = SubResource("BoxMesh_base")
 surface_material_override/0 = SubResource("Mat_base")
 
 [node name="FloorMesh" type="MeshInstance3D" parent="." unique_id=257821152]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23256272, 0)
 mesh = SubResource("BoxMesh_floor")
 surface_material_override/0 = SubResource("Mat_floor")
 

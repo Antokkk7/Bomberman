@@ -32,7 +32,7 @@ visible = false
 transform = Transform3D(-3.0908613e-08, 3.0908616e-08, -0.99999994, 0.70710665, 0.7071067, 0, 0.70710665, -0.7071067, -4.3711385e-08, 0, 0, 0.83917856)
 
 [node name="Personnage" parent="." unique_id=1629226425 groups=["joueur"] instance=ExtResource("3_ttt0k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.63693166)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0109324455, 0.014122963, -0.64842916)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1762580669]
 navigation_mesh = SubResource("NavigationMesh_djhn0")

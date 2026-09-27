@@ -1,22 +1,23 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://crl7a0lkgagdv"]
+
+[ext_resource type="Texture2D" uid="uid://b5apn2sqee37k" path="res://blocks/cracked_deepslate_tiles.png" id="1_4l0er"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_wall"]
-size = Vector3(1, 1, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
-size = Vector3(1, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+specular_mode = 1
 albedo_color = Color(0.290196, 0.309804, 0.360784, 1)
+albedo_texture = ExtResource("1_4l0er")
 roughness = 0.9
 
-[node name="WallBlock" type="StaticBody3D" groups=["solid_wall"]]
-collision_layer = 1
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+
+[node name="WallBlock" type="StaticBody3D" unique_id=2139342030 groups=["solid_wall"]]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="."]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1999677090]
 mesh = SubResource("BoxMesh_wall")
 surface_material_override/0 = SubResource("StandardMaterial3D_wall")
 
-[node name="Shape" type="CollisionShape3D" parent="."]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=539789976]
 shape = SubResource("BoxShape3D_wall")
