@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://bxk0ietjg15k7"
-path="res://.godot/imported/short_orchestral.mp3-04841b6da6956eafca200038c97b20c6.mp3str"
+path="res://.godot/imported/short_orchestral.mp3-a346b56c81118e6d3d150363970c679b.mp3str"
 
 [deps]
 
-source_file="res://assets/sound/short_orchestral.mp3"
-dest_files=["res://.godot/imported/short_orchestral.mp3-04841b6da6956eafca200038c97b20c6.mp3str"]
+source_file="res://Assets/sound/short_orchestral.mp3"
+dest_files=["res://.godot/imported/short_orchestral.mp3-a346b56c81118e6d3d150363970c679b.mp3str"]
 
 [params]
 
