@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://chswqwjbvqv2t" path="res://Menu/menu.gd" id="1_rwxi6"]
 [ext_resource type="PackedScene" uid="uid://1rnqhquuj66l" path="res://Personnage/personnagePreview.tscn" id="2_ihied"]
-[ext_resource type="Script" uid="uid://be4df0nyutcso" path="res://Personnage/personnage_preview.gd" id="3_raj00"]
-[ext_resource type="PackedScene" uid="uid://cnqcamvlmhtwv" path="res://Assets/sprites2D/etoilesPreview.tscn" id="4_8w4re"]
-[ext_resource type="Script" uid="uid://be4df0nyutcso" path="res://Assets/sprites2D/etoiles_preview.gd" id="5_ofseh"]
+[ext_resource type="Script" uid="uid://be4df0nyutcso" path="res://Personnage/personnage_preview.gd" id="5_ofseh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_focus"]
 bg_color = Color(1, 0.62, 0.15, 1)
@@ -118,11 +116,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Etoiles2D" parent="." unique_id=24800915 instance=ExtResource("4_8w4re")]
-position = Vector2(928, 141)
-scale = Vector2(0.4, 0.4)
-script = ExtResource("5_ofseh")
-
 [node name="VBox" type="VBoxContainer" parent="." unique_id=1978821634]
 layout_mode = 1
 anchors_preset = 8
@@ -169,7 +162,7 @@ text = "Quitter"
 
 [node name="Personnage2D" parent="." unique_id=219753929 instance=ExtResource("2_ihied")]
 position = Vector2(265, 524)
-script = ExtResource("3_raj00")
+script = ExtResource("5_ofseh")
 
 [connection signal="pressed" from="VBox/SoloButton" to="." method="_on_solo_button_pressed"]
 [connection signal="pressed" from="VBox/MultiplayerButton" to="." method="_on_multiplayer_button_pressed"]
