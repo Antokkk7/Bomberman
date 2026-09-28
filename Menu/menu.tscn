@@ -3,6 +3,100 @@
 [ext_resource type="Script" uid="uid://chswqwjbvqv2t" path="res://Menu/menu.gd" id="1_rwxi6"]
 [ext_resource type="PackedScene" uid="uid://1rnqhquuj66l" path="res://Personnage/personnagePreview.tscn" id="2_ihied"]
 [ext_resource type="Script" uid="uid://be4df0nyutcso" path="res://Personnage/personnage_preview.gd" id="3_raj00"]
+[ext_resource type="PackedScene" uid="uid://cnqcamvlmhtwv" path="res://Assets/sprites2D/etoilesPreview.tscn" id="4_8w4re"]
+[ext_resource type="Script" uid="uid://be4df0nyutcso" path="res://Assets/sprites2D/etoiles_preview.gd" id="5_ofseh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_focus"]
+bg_color = Color(1, 0.62, 0.15, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
+bg_color = Color(1, 0.62, 0.15, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.35, 0.1, 0.05, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_normal"]
+bg_color = Color(0.93, 0.4, 0.1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.35, 0.1, 0.05, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_pressed"]
+bg_color = Color(0.75, 0.3, 0.08, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.35, 0.1, 0.05, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="Theme_menu"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0.3, 0.08, 0.04, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/constants/outline_size = 8
+Button/font_sizes/font_size = 30
+Button/styles/focus = SubResource("StyleBox_focus")
+Button/styles/hover = SubResource("StyleBox_hover")
+Button/styles/normal = SubResource("StyleBox_normal")
+Button/styles/pressed = SubResource("StyleBox_pressed")
+
+[sub_resource type="Shader" id="Shader_bg"]
+code = "shader_type canvas_item;
+
+uniform vec4 color_a : source_color = vec4(0.09, 0.14, 0.38, 1.0);
+uniform vec4 color_b : source_color = vec4(0.13, 0.21, 0.52, 1.0);
+uniform float tile_size = 56.0;
+uniform vec2 speed = vec2(14.0, 14.0);
+
+void fragment() {
+	vec2 p = (FRAGCOORD.xy + speed * TIME) / tile_size;
+	float c = mod(floor(p.x) + floor(p.y), 2.0);
+	COLOR = mix(color_a, color_b, c);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = SubResource("Shader_bg")
+shader_parameter/color_a = Color(0.09, 0.14, 0.38, 1)
+shader_parameter/color_b = Color(0.13, 0.21, 0.52, 1)
+shader_parameter/tile_size = 56.0
+shader_parameter/speed = Vector2(14, 14)
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 84
+font_color = Color(1, 0.85, 0.15, 1)
+outline_size = 16
+outline_color = Color(0.55, 0.12, 0.05, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(6, 8)
 
 [node name="Control" type="Control" unique_id=588401196]
 layout_mode = 3
@@ -11,52 +105,72 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_menu")
 script = ExtResource("1_rwxi6")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1241148673]
-layout_mode = 0
-offset_right = 1150.0
-offset_bottom = 647.0
-color = Color(0.85490197, 0.78431374, 0.6745098, 1)
+[node name="Background" type="ColorRect" parent="." unique_id=1408114429]
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="MenuLabel" type="Label" parent="." unique_id=1459050127]
-layout_mode = 0
-offset_left = 537.0
-offset_top = 204.0
-offset_right = 624.0
-offset_bottom = 227.0
-text = "Start Menu"
+[node name="Etoiles2D" parent="." unique_id=24800915 instance=ExtResource("4_8w4re")]
+position = Vector2(928, 141)
+scale = Vector2(0.4, 0.4)
+script = ExtResource("5_ofseh")
 
-[node name="SoloButton" type="Button" parent="." unique_id=1992084094]
-layout_mode = 0
-offset_left = 555.0
-offset_top = 294.0
-offset_right = 601.0
-offset_bottom = 325.0
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1978821634]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -230.0
+offset_right = 260.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VBox" unique_id=45419040]
+layout_mode = 2
+text = "BOMBERMAN 3D"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="VBox" unique_id=1028436141]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="SoloButton" type="Button" parent="VBox" unique_id=1985350054]
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+size_flags_horizontal = 4
 text = "Solo"
 
-[node name="MultiplayerButton" type="Button" parent="." unique_id=1693892106]
-layout_mode = 0
-offset_left = 530.0
-offset_top = 377.0
-offset_right = 627.0
-offset_bottom = 408.0
-text = "Multiplayer"
+[node name="MultiplayerButton" type="Button" parent="VBox" unique_id=1457235739]
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Multijoueur"
 
-[node name="QuitGameButton" type="Button" parent="." unique_id=1417772706]
-layout_mode = 0
-offset_left = 531.0
-offset_top = 474.0
-offset_right = 623.0
-offset_bottom = 505.0
-text = "Quit Game"
+[node name="QuitGameButton" type="Button" parent="VBox" unique_id=2129037976]
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quitter"
 
 [node name="Personnage2D" parent="." unique_id=219753929 instance=ExtResource("2_ihied")]
-position = Vector2(265, 488)
-scale = Vector2(5, 5)
+position = Vector2(265, 524)
 script = ExtResource("3_raj00")
 
-[connection signal="pressed" from="SoloButton" to="." method="_on_solo_button_pressed"]
-[connection signal="pressed" from="MultiplayerButton" to="." method="_on_multiplayer_button_pressed"]
-[connection signal="pressed" from="QuitGameButton" to="." method="_on_quit_game_button_pressed"]
-[connection signal="pressed" from="QuitGameButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="VBox/SoloButton" to="." method="_on_solo_button_pressed"]
+[connection signal="pressed" from="VBox/MultiplayerButton" to="." method="_on_multiplayer_button_pressed"]
+[connection signal="pressed" from="VBox/QuitGameButton" to="." method="_on_quit_button_pressed"]
