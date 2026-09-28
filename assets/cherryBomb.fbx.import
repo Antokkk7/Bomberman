@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dvxgt0gmbw0xq"
-path="res://.godot/imported/cherryBomb.fbx-09a9426ac36585792eedbe921e107ac6.scn"
+path="res://.godot/imported/cherryBomb.fbx-e87c7b3107e83fbadd5d8d43bf035363.scn"
 
 [deps]
 
-source_file="res://Assets/cherryBomb.fbx"
-dest_files=["res://.godot/imported/cherryBomb.fbx-09a9426ac36585792eedbe921e107ac6.scn"]
+source_file="res://assets/cherryBomb.fbx"
+dest_files=["res://.godot/imported/cherryBomb.fbx-e87c7b3107e83fbadd5d8d43bf035363.scn"]
 
 [params]
 

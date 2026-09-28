@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cpl62x3u7euff" path="res://Personnage/mesh/bomberMan.glb" id="5_mm837"]
 [ext_resource type="PackedScene" uid="uid://ms1mv6mjb153" path="res://Personnage/personnage.tscn" id="5_svibf"]
 [ext_resource type="PackedScene" uid="uid://darri0bf5u6sf" path="res://Monstres/mesh/glorpAnimv.gltf" id="6_svibf"]
+[ext_resource type="AudioStream" uid="uid://d1k24pq0qooyw" path="res://assets/sound/Brain Empty.wav" id="8_cacf4"]
 [ext_resource type="PackedScene" uid="uid://dwm4asr65rkks" path="res://blocks/destructible_block.tscn" id="block"]
 [ext_resource type="PackedScene" uid="uid://crl7a0lkgagdv" path="res://blocks/wall_block.tscn" id="wall"]
 
@@ -898,3 +899,6 @@ transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -3, -3, -3)
 
 [node name="Personnage" parent="." unique_id=1629226425 instance=ExtResource("5_svibf")]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -7.960292, 0.0017080307, -6.1106734)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1723397816]
+stream = ExtResource("8_cacf4")

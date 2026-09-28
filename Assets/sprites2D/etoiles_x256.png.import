@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bax468yuc3wq3"
-path="res://.godot/imported/etoiles_x256.png-1c6ce88b50afc8feefd95d3b8ef18756.ctex"
+path="res://.godot/imported/etoiles_x256.png-2c9aaa2ab0789333f9bd661d41532d7d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites2D/etoiles_x256.png"
-dest_files=["res://.godot/imported/etoiles_x256.png-1c6ce88b50afc8feefd95d3b8ef18756.ctex"]
+source_file="res://assets/sprites2D/etoiles_x256.png"
+dest_files=["res://.godot/imported/etoiles_x256.png-2c9aaa2ab0789333f9bd661d41532d7d.ctex"]
 
 [params]
 
