@@ -9,10 +9,12 @@ class_name Player
 ## ├── MeshInstance3D (le modèle du personnage)
 ## └── CollisionShape3D
 
-## Taille d'une case de la grille (doit être identique à celle de Bomb.gd)
-@export var cell_size: float = 2.0
-## Durée du déplacement d'une case à l'autre (secondes)
-@export var move_duration: float = 0.15
+## Taille d'une case de la grille (doit être identique à celle du niveau -
+## voir cell_size dans level_blocs.gd, et à celle de Bomb.gd)
+@export var cell_size: float = 0.5
+## Durée du déplacement d'une case à l'autre (secondes).
+## Plus petit = plus rapide/réactif.
+@export var move_duration: float = 0.08
 ## Scène de la bombe à instancier
 @export var bomb_scene: PackedScene
 ## Nombre de bombes que le joueur peut poser en même temps
@@ -23,6 +25,9 @@ class_name Player
 @export var camera_path: NodePath
 
 var _camera: Camera3D = null
+var _anim: AnimationPlayer = null
+var _current_anim: String = ""
+var _action_anim_playing: bool = false
 var _is_moving: bool = false
 var _target_position: Vector3
 var _bombs_available: int
@@ -33,6 +38,7 @@ var _dir_right: Vector3 = Vector3.RIGHT
 
 func _ready() -> void:
 	_bombs_available = max_bombs
+	_setup_animations()
 
 	if camera_path != NodePath(""):
 		_camera = get_node(camera_path) as Camera3D
@@ -69,6 +75,49 @@ func _physics_process(delta: float) -> void:
 		_process_movement_tween(delta)
 	else:
 		_process_input()
+	_update_animation()
+
+## Cherche l'AnimationPlayer du modèle (bomberMan.glb) et met en boucle
+## les animations de déplacement.
+func _setup_animations() -> void:
+	_anim = find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if _anim == null:
+		return
+	for anim_name in ["Idle", "Walk"]:
+		if _anim.has_animation(anim_name):
+			_anim.get_animation(anim_name).loop_mode = Animation.LOOP_LINEAR
+	_anim.animation_finished.connect(_on_animation_finished)
+	_play_anim("Idle")
+
+func _play_anim(anim_name: String) -> void:
+	if _anim == null or not _anim.has_animation(anim_name):
+		return
+	if _current_anim == anim_name:
+		return
+	_current_anim = anim_name
+	_anim.play(anim_name, 0.1)
+
+## Joue une animation ponctuelle (pose de bombe, dégâts...) qui reprend
+## la main sur Idle/Walk jusqu'à sa fin.
+func _play_action_anim(anim_name: String) -> void:
+	if _anim == null or not _anim.has_animation(anim_name):
+		return
+	_action_anim_playing = true
+	_current_anim = anim_name
+	_anim.play(anim_name, 0.05)
+
+func _on_animation_finished(anim_name: StringName) -> void:
+	if _action_anim_playing and String(anim_name) == _current_anim:
+		_action_anim_playing = false
+		_current_anim = ""
+
+func _update_animation() -> void:
+	if _action_anim_playing:
+		return
+	var wants_move := _is_moving \
+			or Input.is_action_pressed("move_up") or Input.is_action_pressed("move_down") \
+			or Input.is_action_pressed("move_left") or Input.is_action_pressed("move_right")
+	_play_anim("Walk" if wants_move else "Idle")
 
 func _process_input() -> void:
 	var input_dir := Vector3.ZERO
@@ -120,10 +169,13 @@ func _is_cell_blocked(destination: Vector3) -> bool:
 	params.exclude = [self]
 
 	var results := space_state.intersect_shape(params, 8)
+	if results.is_empty():
+		print("DEBUG _is_cell_blocked: rien détecté du tout à ", destination)
 	for result in results:
 		var collider = result.collider
-		if collider.is_in_group("solid_walls") \
-				or collider.is_in_group("destructible_walls") \
+		print("DEBUG _is_cell_blocked: trouvé ", collider.name, " groupes=", collider.get_groups())
+		if collider.is_in_group("solid_wall") \
+				or collider.is_in_group("destructible_block") \
 				or collider.is_in_group("bombs"):
 			return true
 	return false
@@ -153,6 +205,7 @@ func _place_bomb() -> void:
 	bomb.owner_player = self
 
 	_bombs_available -= 1
+	_play_action_anim("PoserBombe")
 
 ## Appelée par la bombe (Bomb.gd) quand elle explose, pour rendre
 ## le stock de bombes disponible au joueur.
@@ -163,3 +216,4 @@ func on_bomb_exploded() -> void:
 func take_damage(amount: int) -> void:
 	# À adapter selon votre système de vie / game over
 	print("Le joueur a pris ", amount, " dégât(s).")
+	_play_action_anim("Damage")

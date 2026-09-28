@@ -1,19 +1,20 @@
 [gd_scene format=3 uid="uid://ms1mv6mjb153"]
 
-[ext_resource type="Script" uid="uid://djb4hmfdok4q" path="res://Personnage/personnage.gd" id="1_eb8el"]
+[ext_resource type="Script" uid="uid://phu5k8lx6eus" path="res://Personnage/personnage.gd" id="1_eb8el"]
+[ext_resource type="PackedScene" uid="uid://cpl62x3u7euff" path="res://Personnage/mesh/bomberMan.glb" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://dimehy5in2va0" path="res://bombe/bombe.tscn" id="2_xn5xl"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_miv12"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_miv12"]
-custom_aabb = AABB(10, 0, 0, 10, 0, 0)
-radius = 4.855
-height = 33.982
+radius = 0.25
+height = 0.85
 
 [node name="Personnage" type="CharacterBody3D" unique_id=1629226425]
 script = ExtResource("1_eb8el")
+bomb_scene = ExtResource("2_xn5xl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1669155858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
 shape = SubResource("CapsuleShape3D_miv12")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=699172023]
-mesh = SubResource("CapsuleMesh_miv12")
+[node name="Model" parent="." unique_id=881593475 instance=ExtResource("2_model")]
+transform = Transform3D(-1.3113416e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113416e-07, 0, 0.38, 0)

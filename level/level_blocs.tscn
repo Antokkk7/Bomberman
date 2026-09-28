@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dunpkiswlnqmp" path="res://level/level_blocs.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://dxpqiu1mhf8vo" path="res://level/moss_block.png" id="3_djpno"]
 [ext_resource type="PackedScene" uid="uid://cpl62x3u7euff" path="res://Personnage/mesh/bomberMan.glb" id="5_mm837"]
+[ext_resource type="PackedScene" uid="uid://ms1mv6mjb153" path="res://Personnage/personnage.tscn" id="5_svibf"]
 [ext_resource type="PackedScene" uid="uid://darri0bf5u6sf" path="res://Monstres/mesh/glorpAnimv.gltf" id="6_svibf"]
 [ext_resource type="PackedScene" uid="uid://dwm4asr65rkks" path="res://blocks/destructible_block.tscn" id="block"]
 [ext_resource type="PackedScene" uid="uid://crl7a0lkgagdv" path="res://blocks/wall_block.tscn" id="wall"]
@@ -34,7 +35,7 @@ mesh = SubResource("BoxMesh_base")
 surface_material_override/0 = SubResource("Mat_base")
 
 [node name="FloorMesh" type="MeshInstance3D" parent="." unique_id=257821152]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23256272, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0072503686, 0)
 mesh = SubResource("BoxMesh_floor")
 surface_material_override/0 = SubResource("Mat_floor")
 
@@ -894,3 +895,6 @@ transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -3, -3, 6)
 
 [node name="MonstreGlorp" parent="." unique_id=990637967 instance=ExtResource("6_svibf")]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -3, -3, -3)
+
+[node name="Personnage" parent="." unique_id=1629226425 instance=ExtResource("5_svibf")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -7.960292, 0.0017080307, -6.1106734)

@@ -13,13 +13,18 @@ class_name Bomb
 ##
 ## Important : le joueur doit être un "body" physique (CharacterBody3D
 ## par ex.) avec sa collision sur une couche que cette Area3D "monitor".
+##
+## L'explosion et la destruction des murs cassables passent par la grille
+## logique de LevelBlocs (recherché via le groupe "level"), pas par des
+## requêtes physiques directes sur les murs.
 
 ## Temps avant explosion (secondes)
 @export var fuse_time: float = 3.0
 ## Portée de l'explosion (nombre de cases dans chaque direction)
 @export var explosion_range: int = 2
-## Taille d'une case de la grille (doit correspondre à votre niveau)
-@export var cell_size: float = 2.0
+## Taille d'une case de la grille (utilisée seulement en secours si aucun
+## LevelBlocs n'est trouvé dans la scène - sinon on prend son cell_size)
+@export var cell_size: float = 0.5
 ## Dégâts infligés
 @export var damage: int = 1
 ## Scène de l'effet d'explosion (optionnel)
@@ -38,6 +43,13 @@ var _bodies_allowed_through: Array = []
 
 func _ready() -> void:
 	add_to_group("bombs")
+
+	# La bombe est placée au niveau des "pieds" du joueur (y=0 dans son
+	# repère) ; on la remonte de son propre rayon pour qu'elle repose sur
+	# le sol au lieu d'être à moitié enfoncée dedans.
+	if collision and collision.shape is SphereShape3D:
+		var r: float = (collision.shape as SphereShape3D).radius
+		global_transform.origin.y += r
 
 	monitoring = true
 	monitorable = true
@@ -98,6 +110,13 @@ func _block_body(body: Node3D) -> void:
 func _on_timeout() -> void:
 	explode()
 
+## Cherche le node LevelBlocs de la scène (groupe "level").
+func _get_level() -> Node:
+	var levels := get_tree().get_nodes_in_group("level")
+	if levels.size() > 0:
+		return levels[0]
+	return null
+
 ## Déclenche l'explosion (appelable aussi de l'extérieur pour la réaction en chaîne)
 func explode() -> void:
 	if _has_exploded:
@@ -113,29 +132,43 @@ func explode() -> void:
 		owner_player.on_bomb_exploded()
 
 	var origin: Vector3 = global_transform.origin
-	var directions: Array[Vector3] = [
-		Vector3.ZERO,
-		Vector3(1, 0, 0), Vector3(-1, 0, 0),
-		Vector3(0, 0, 1), Vector3(0, 0, -1)
-	]
+	var affected_positions: Array[Vector3] = []
 
-	for dir in directions:
-		for i in range(0, explosion_range + 1):
-			if dir == Vector3.ZERO and i > 0:
-				break
-			var offset := dir * cell_size * float(i)
-			var pos := origin + offset
-			var blocked := _spawn_explosion_segment(pos)
-			if blocked and i > 0:
-				break
+	var level := _get_level()
+	if level:
+		# On passe par la grille logique de LevelBlocs : elle sait déjà
+		# où sont les murs, s'arrête dessus, et casse les blocs cassables
+		# (destroy_block) correctement - on ne devine plus rien nous-mêmes.
+		var origin_cell: Vector2i = level.world_to_cell(origin)
+		var cells: Array = level.explode(origin_cell, explosion_range)
+		for c in cells:
+			affected_positions.append(level.cell_to_world(c))
+	else:
+		# Secours si aucun LevelBlocs trouvé : explosion en croix classique
+		# sans détection de murs (mieux que rien, mais moins précis).
+		push_warning("Bomb: aucun node dans le groupe 'level' trouvé, explosion en secours sans destruction de murs.")
+		var directions: Array[Vector3] = [
+			Vector3.ZERO,
+			Vector3(1, 0, 0), Vector3(-1, 0, 0),
+			Vector3(0, 0, 1), Vector3(0, 0, -1)
+		]
+		for dir in directions:
+			for i in range(0, explosion_range + 1):
+				if dir == Vector3.ZERO and i > 0:
+					break
+				affected_positions.append(origin + dir * cell_size * float(i))
+
+	for pos in affected_positions:
+		_spawn_explosion_segment(pos)
 
 	await get_tree().create_timer(0.5).timeout
 	queue_free()
 
-## Fait apparaître un segment d'explosion à une position donnée,
-## applique les dégâts et déclenche les bombes voisines.
-## Retourne true si un obstacle bloque la propagation.
-func _spawn_explosion_segment(pos: Vector3) -> bool:
+## Fait apparaître un segment d'explosion à une position donnée et
+## applique les dégâts / déclenche les bombes voisines (chaîne).
+## La destruction des murs est déjà gérée par LevelBlocs.explode() ;
+## ici on ne s'occupe que des corps physiques (joueurs, autres bombes).
+func _spawn_explosion_segment(pos: Vector3) -> void:
 	if explosion_effect_scene:
 		var fx = explosion_effect_scene.instantiate()
 		get_tree().current_scene.add_child(fx)
@@ -152,7 +185,6 @@ func _spawn_explosion_segment(pos: Vector3) -> bool:
 	params.exclude = [self]
 
 	var results := space_state.intersect_shape(params, 16)
-	var blocked_here := false
 
 	for result in results:
 		var collider = result.collider
@@ -164,13 +196,3 @@ func _spawn_explosion_segment(pos: Vector3) -> bool:
 
 		if collider.is_in_group("bombs") and collider.has_method("explode"):
 			collider.explode()
-
-		if collider.is_in_group("destructible_walls"):
-			if collider.has_method("destroy"):
-				collider.destroy()
-			blocked_here = true
-
-		if collider.is_in_group("solid_walls"):
-			blocked_here = true
-
-	return blocked_here
