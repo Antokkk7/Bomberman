@@ -24,6 +24,9 @@ class_name Player
 ## selon l'angle de vue de la caméra pour rester intuitives à l'écran.
 @export var camera_path: NodePath
 
+@export var PV: Control
+
+
 var _camera: Camera3D = null
 var _anim: AnimationPlayer = null
 var _current_anim: String = ""
@@ -35,6 +38,8 @@ var _bombs_available: int
 # recalculées une fois au démarrage à partir de la caméra si fournie.
 var _dir_forward: Vector3 = Vector3.FORWARD
 var _dir_right: Vector3 = Vector3.RIGHT
+
+var pv: int = 3
 
 func _ready() -> void:
 	_bombs_available = max_bombs
@@ -212,8 +217,15 @@ func _place_bomb() -> void:
 func on_bomb_exploded() -> void:
 	_bombs_available = min(_bombs_available + 1, max_bombs)
 
-## Appelable depuis l'extérieur (ex: si le joueur est touché par une explosion)
 func take_damage(amount: int) -> void:
-	# À adapter selon votre système de vie / game over
-	print("Le joueur a pris ", amount, " dégât(s).")
-	_play_action_anim("Damage")
+	pv = max(pv - amount, 0)
+	print("Le joueur a pris ", amount, " dégât(s). PV restants : ", pv)
+
+	var PV_Restant = get_tree().get_first_node_in_group("PV")
+	if PV_Restant:
+		PV_Restant.update_hearts(pv)
+
+	if pv > 0:
+		_play_action_anim("Damage")
+	else:	
+		_play_action_anim("GameOver")
