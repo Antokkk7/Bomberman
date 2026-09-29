@@ -23,7 +23,7 @@ class_name Player
 ## Si assignée, les directions "haut/bas/gauche/droite" sont recalculées
 ## selon l'angle de vue de la caméra pour rester intuitives à l'écran.
 @export var camera_path: NodePath
-
+# Les PV de base du joueur
 @export var PV: Control
 
 
