@@ -32,7 +32,8 @@ class_name Player
 ## Durée d'invincibilité (secondes) juste après un respawn, pour éviter
 ## de reprendre un dégât immédiatement si on réapparaît sur une case dangereuse.
 @export var invincibility_duration: float = 1.5
-
+## Délai (secondes) entre la mort du joueur et l'écran de défaite
+@export var defeat_delay: float = 1.0
 
 var _camera: Camera3D = null
 var _anim: AnimationPlayer = null
@@ -234,8 +235,10 @@ func _place_bomb() -> void:
 func on_bomb_exploded() -> void:
 	_bombs_available = min(_bombs_available + 1, max_bombs)
 
+var _is_dead: bool = false
+
 func take_damage(amount: int) -> void:
-	if _is_invincible:
+	if _is_invincible or _is_dead:
 		return
 
 	pv = max(pv - amount, 0)
@@ -248,10 +251,11 @@ func take_damage(amount: int) -> void:
 		_play_action_anim("Damage")
 		respawn()
 	else:
+		_is_dead = true
 		_play_action_anim("GameOver")
-		get_tree().change_scene_to_file("res://ui/defeat_screen.tscn")
-		# Pas de respawn ici : c'est la fin de partie, à gérer ailleurs
-		# (ex: figer les contrôles, afficher l'écran Game Over...)
+		await get_tree().create_timer(defeat_delay).timeout
+		if is_inside_tree():
+			get_tree().change_scene_to_file("res://ui/defeat_screen.tscn")
 
 func respawn() -> void:
 	_is_moving = false
