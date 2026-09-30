@@ -221,7 +221,17 @@ func _place_bomb() -> void:
 		push_warning("Player: bomb_scene n'est pas assignée dans l'inspecteur.")
 		return
 
-	var cell_pos := _snap_position_to_grid(global_transform.origin)
+	# La bombe est placée une case devant le joueur.
+	var forward := -global_transform.basis.z
+	forward.y = 0.0
+	forward = _snap_to_grid_axis(forward)
+
+	var target_pos := global_transform.origin + forward * cell_size
+	var cell_pos := _snap_position_to_grid(target_pos)
+
+	# Empêche de poser une bombe dans un mur, un bloc ou une autre bombe.
+	if _is_cell_blocked(cell_pos):
+		return
 
 	var bomb = bomb_scene.instantiate()
 	get_tree().current_scene.add_child(bomb)

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://d1k24pq0qooyw"
-path="res://.godot/imported/Brain Empty.wav-ae94ee674402d881d5724ec3f2b2c56a.sample"
+path="res://.godot/imported/Brain Empty.wav-326a58b63365a2ce6b24aa71511bd96e.sample"
 
 [deps]
 
-source_file="res://assets/sound/Brain Empty.wav"
-dest_files=["res://.godot/imported/Brain Empty.wav-ae94ee674402d881d5724ec3f2b2c56a.sample"]
+source_file="res://Assets/sound/Brain Empty.wav"
+dest_files=["res://.godot/imported/Brain Empty.wav-326a58b63365a2ce6b24aa71511bd96e.sample"]
 
 [params]
 
