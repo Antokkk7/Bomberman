@@ -249,6 +249,7 @@ func take_damage(amount: int) -> void:
 		respawn()
 	else:
 		_play_action_anim("GameOver")
+		get_tree().change_scene_to_file("res://ui/defeat_screen.tscn")
 		# Pas de respawn ici : c'est la fin de partie, à gérer ailleurs
 		# (ex: figer les contrôles, afficher l'écran Game Over...)
 
