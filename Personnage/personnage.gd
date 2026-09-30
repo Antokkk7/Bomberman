@@ -25,6 +25,13 @@ class_name Player
 @export var camera_path: NodePath
 # Les PV de base du joueur
 @export var PV: Control
+## Point de spawn où le joueur réapparaît après un dégât (optionnel).
+## Si non assigné, la position de départ du joueur au lancement de la
+## partie est utilisée automatiquement comme point de spawn.
+@export var spawn_point_path: NodePath
+## Durée d'invincibilité (secondes) juste après un respawn, pour éviter
+## de reprendre un dégât immédiatement si on réapparaît sur une case dangereuse.
+@export var invincibility_duration: float = 1.5
 
 
 var _camera: Camera3D = null
@@ -32,8 +39,10 @@ var _anim: AnimationPlayer = null
 var _current_anim: String = ""
 var _action_anim_playing: bool = false
 var _is_moving: bool = false
+var _is_invincible: bool = false
 var _target_position: Vector3
 var _bombs_available: int
+var _spawn_position: Vector3
 # Direction "avant" et "droite" du joueur projetées sur le sol (Y = 0),
 # recalculées une fois au démarrage à partir de la caméra si fournie.
 var _dir_forward: Vector3 = Vector3.FORWARD
@@ -58,6 +67,17 @@ func _ready() -> void:
 	# Aligner la position de départ sur la grille
 	global_transform.origin = _snap_position_to_grid(global_transform.origin)
 	_target_position = global_transform.origin
+
+	# Déterminer le point de spawn : un nœud dédié si assigné,
+	# sinon la position de départ du joueur.
+	if spawn_point_path != NodePath(""):
+		var spawn_node := get_node(spawn_point_path) as Node3D
+		if spawn_node:
+			_spawn_position = _snap_position_to_grid(spawn_node.global_transform.origin)
+		else:
+			_spawn_position = global_transform.origin
+	else:
+		_spawn_position = global_transform.origin
 
 ## Ramène un vecteur (X/Z) à l'axe de grille le plus proche parmi
 ## (1,0,0), (-1,0,0), (0,0,1), (0,0,-1)
@@ -174,11 +194,8 @@ func _is_cell_blocked(destination: Vector3) -> bool:
 	params.exclude = [self]
 
 	var results := space_state.intersect_shape(params, 8)
-	if results.is_empty():
-		print("DEBUG _is_cell_blocked: rien détecté du tout à ", destination)
 	for result in results:
 		var collider = result.collider
-		print("DEBUG _is_cell_blocked: trouvé ", collider.name, " groupes=", collider.get_groups())
 		if collider.is_in_group("solid_wall") \
 				or collider.is_in_group("destructible_block") \
 				or collider.is_in_group("bombs"):
@@ -218,8 +235,10 @@ func on_bomb_exploded() -> void:
 	_bombs_available = min(_bombs_available + 1, max_bombs)
 
 func take_damage(amount: int) -> void:
+	if _is_invincible:
+		return
+
 	pv = max(pv - amount, 0)
-	print("Le joueur a pris ", amount, " dégât(s). PV restants : ", pv)
 
 	var PV_Restant = get_tree().get_first_node_in_group("PV")
 	if PV_Restant:
@@ -227,5 +246,17 @@ func take_damage(amount: int) -> void:
 
 	if pv > 0:
 		_play_action_anim("Damage")
-	else:	
+		respawn()
+	else:
 		_play_action_anim("GameOver")
+		# Pas de respawn ici : c'est la fin de partie, à gérer ailleurs
+		# (ex: figer les contrôles, afficher l'écran Game Over...)
+
+func respawn() -> void:
+	_is_moving = false
+	global_transform.origin = _spawn_position
+	_target_position = _spawn_position
+
+	_is_invincible = true
+	await get_tree().create_timer(invincibility_duration).timeout
+	_is_invincible = false

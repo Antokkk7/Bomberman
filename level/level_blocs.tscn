@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dxpqiu1mhf8vo" path="res://level/moss_block.png" id="3_djpno"]
 [ext_resource type="PackedScene" uid="uid://ms1mv6mjb153" path="res://Personnage/personnage.tscn" id="5_svibf"]
 [ext_resource type="PackedScene" uid="uid://darri0bf5u6sf" path="res://Monstres/mesh/glorpAnimv.gltf" id="6_svibf"]
-[ext_resource type="AudioStream" uid="uid://d1k24pq0qooyw" path="res://Assets/sound/Brain Empty.wav" id="8_cacf4"]
+[ext_resource type="AudioStream" uid="uid://d1k24pq0qooyw" path="res://assets/sound/Brain Empty.wav" id="8_cacf4"]
 [ext_resource type="PackedScene" uid="uid://dlws7dkxdr58c" path="res://Personnage/Health.tscn" id="9_68c31"]
 [ext_resource type="PackedScene" uid="uid://dwm4asr65rkks" path="res://blocks/destructible_block.tscn" id="block"]
 [ext_resource type="PackedScene" uid="uid://crl7a0lkgagdv" path="res://blocks/wall_block.tscn" id="wall"]

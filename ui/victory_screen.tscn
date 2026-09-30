@@ -1,10 +1,33 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dfew2g1pxkwkr"]
 
 [ext_resource type="PackedScene" path="res://ui/end_screen.tscn" id="1"]
 
-[node name="VictoryScreen" instance=ExtResource("1")]
+[node name="VictoryScreen" unique_id=407916693 instance=ExtResource("1")]
+layout_mode = 3
+anchors_preset = 15
 title_text = "VICTOIRE !"
 title_color = Color(0.4, 0.85, 0.45, 1)
 subtitle_text = "Tous les ennemis ont été éliminés."
-button_text = "Retour au terrain"
 terrain_scene_path = "res://test/arena_test_blocs.tscn"
+
+[node name="Bg" parent="." index="0"]
+layout_mode = 0
+
+[node name="CenterContainer" parent="." index="1"]
+layout_mode = 0
+
+[node name="Panel" parent="CenterContainer" index="0"]
+layout_mode = 2
+
+[node name="Content" parent="CenterContainer/Panel" index="0"]
+layout_mode = 2
+
+[node name="Title" parent="CenterContainer/Panel/Content" index="0"]
+layout_mode = 2
+text = "Victory"
+
+[node name="Subtitle" parent="CenterContainer/Panel/Content" index="1"]
+layout_mode = 2
+
+[node name="ReturnButton" parent="CenterContainer/Panel/Content" index="2"]
+layout_mode = 2
