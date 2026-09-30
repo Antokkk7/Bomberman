@@ -50,6 +50,7 @@ var _dir_forward: Vector3 = Vector3.FORWARD
 var _dir_right: Vector3 = Vector3.RIGHT
 
 var pv: int = 3
+var _is_dead: bool = false
 
 func _ready() -> void:
 	_bombs_available = max_bombs
@@ -234,8 +235,6 @@ func _place_bomb() -> void:
 ## le stock de bombes disponible au joueur.
 func on_bomb_exploded() -> void:
 	_bombs_available = min(_bombs_available + 1, max_bombs)
-
-var _is_dead: bool = false
 
 func take_damage(amount: int) -> void:
 	if _is_invincible or _is_dead:
