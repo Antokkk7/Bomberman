@@ -161,7 +161,11 @@ func explode() -> void:
 	for pos in affected_positions:
 		_spawn_explosion_segment(pos)
 
-	await get_tree().create_timer(0.5).timeout
+	#await get_tree().create_timer(0.5).timeout
+	var tree := get_tree()
+
+	if tree != null:
+		
 	queue_free()
 
 ## Fait apparaître un segment d'explosion à une position donnée et
@@ -174,7 +178,13 @@ func _spawn_explosion_segment(pos: Vector3) -> void:
 		get_tree().current_scene.add_child(fx)
 		fx.global_transform.origin = pos
 
-	var space_state := get_world_3d().direct_space_state
+	#var space_state := get_world_3d().direct_space_state
+	var world := get_world_3d()
+	if world == null:
+		return
+		
+	var space_state := world.direct_space_state
+
 	var params := PhysicsShapeQueryParameters3D.new()
 	var shape := SphereShape3D.new()
 	shape.radius = cell_size * 0.4
