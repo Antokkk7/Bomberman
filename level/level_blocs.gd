@@ -3,6 +3,7 @@ extends Node3D
 
 signal level_built
 signal block_destroyed(cell: Vector2i, world_position: Vector3)
+signal all_enemies_defeated
 
 enum Cell { EMPTY, SOLID, BLOCK }
 
@@ -12,6 +13,9 @@ const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, 
 @export var cell_size := 1.0
 ## Scène du monstre à faire apparaître sur chaque EnemySpawn
 @export var enemy_scene: PackedScene
+## Durée de l'animation Victory avant l'écran de victoire
+@export var victory_delay := 3.0
+@export_file("*.tscn") var victory_scene_path := "res://ui/victory_screen.tscn"
 
 var _width := 0
 var _height := 0
@@ -19,6 +23,8 @@ var _cells := PackedInt32Array()
 var _block_nodes := {}      # Vector2i -> StaticBody3D (aussi les blocs détruits)
 var _player_spawns := {}    # numéro joueur (1-2) -> Vector2i
 var _enemy_spawns: Array[Vector2i] = []
+var _enemies_alive := 0
+var _won := false
 
 @onready var _blocks_root: Node3D = $Blocks
 @onready var _spawns_root: Node3D = $Spawns
@@ -80,9 +86,29 @@ func spawn_enemies() -> void:
 		push_warning("LevelBlocs: enemy_scene n'est pas assignée")
 		return
 	for cell in _enemy_spawns:
-		var enemy := enemy_scene.instantiate() as Node3D
+		var enemy := enemy_scene.instantiate() as Monstre
 		add_child(enemy)  # dans l'arbre avant de placer (global_position)
 		enemy.global_position = cell_to_world(cell)
+		enemy.died.connect(_on_enemy_died)
+		_enemies_alive += 1
+
+
+func _on_enemy_died() -> void:
+	_enemies_alive -= 1
+	if _enemies_alive > 0 or _won:
+		return
+	var players := find_children("*", "Player", true, false)
+	# si le joueur est mort en même temps, déjà skill issue et écran de défaite
+	for p in players:
+		if p.is_dead():
+			return
+	_won = true
+	all_enemies_defeated.emit()
+	for p in players:
+		p.start_victory()
+	await get_tree().create_timer(victory_delay).timeout
+	if is_inside_tree():
+		get_tree().change_scene_to_file(victory_scene_path)
 
 
 # remet tous les blocs détruits en place (il faut qu'on en parle)

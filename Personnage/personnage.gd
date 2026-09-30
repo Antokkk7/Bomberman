@@ -51,6 +51,7 @@ var _dir_right: Vector3 = Vector3.RIGHT
 
 var pv: int = 3
 var _is_dead: bool = false
+var _is_won: bool = false
 
 func _ready() -> void:
 	_bombs_available = max_bombs
@@ -98,6 +99,8 @@ func _snap_position_to_grid(pos: Vector3) -> Vector3:
 	)
 
 func _physics_process(delta: float) -> void:
+	if _is_won:
+		return
 	if _is_moving:
 		_process_movement_tween(delta)
 	else:
@@ -247,7 +250,7 @@ func on_bomb_exploded() -> void:
 	_bombs_available = min(_bombs_available + 1, max_bombs)
 
 func take_damage(amount: int) -> void:
-	if _is_invincible or _is_dead:
+	if _is_invincible or _is_dead or _is_won:
 		return
 
 	pv = max(pv - amount, 0)
@@ -265,6 +268,16 @@ func take_damage(amount: int) -> void:
 		await get_tree().create_timer(defeat_delay).timeout
 		if is_inside_tree():
 			get_tree().change_scene_to_file("res://ui/defeat_screen.tscn")
+
+func is_dead() -> bool:
+	return _is_dead
+
+
+func start_victory() -> void:
+	_is_won = true
+	_is_moving = false
+	_play_action_anim("Victory")
+
 
 func respawn() -> void:
 	_is_moving = false

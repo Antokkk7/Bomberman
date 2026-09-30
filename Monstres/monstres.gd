@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name Monstre
 
+signal died
+
 ## Délai avant de commencer à avancer (pendant l'anim de marche)
 @export var windup := 1.0
 ## Durée du déplacement d'une case
@@ -177,6 +179,7 @@ func take_damage(_amount: int) -> void:
 	if _dead:
 		return
 	_dead = true
+	died.emit()
 	remove_from_group("monstre")
 	_hit_area.set_deferred("monitoring", false)
 	$CollisionShape3D.set_deferred("disabled", true)
