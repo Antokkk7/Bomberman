@@ -166,7 +166,7 @@ func explode() -> void:
 
 	if tree != null:
 		
-	queue_free()
+		queue_free()
 
 ## Fait apparaître un segment d'explosion à une position donnée et
 ## applique les dégâts / déclenche les bombes voisines (chaîne).
