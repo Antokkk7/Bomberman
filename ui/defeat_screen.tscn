@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://ui/end_screen.tscn" id="1"]
+
+[node name="DefeatScreen" instance=ExtResource("1")]
+title_text = "DÉFAITE"
+title_color = Color(0.9, 0.3, 0.3, 1)
+subtitle_text = "Vous avez perdu toutes vos vies..."
+button_text = "Retour au terrain"
+terrain_scene_path = "res://test/arena_test_blocs.tscn"
