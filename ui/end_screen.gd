@@ -24,6 +24,7 @@ func _ready() -> void:
 	_button.text = button_text
 	_button.pressed.connect(_on_button_pressed)
 	_style_button()
+	await get_tree().process_frame  # laisse le CenterContainer finir de calculer sa taille avant l'anim
 	_animate_in()
 
 
@@ -55,4 +56,4 @@ func _animate_in() -> void:
 
 func _on_button_pressed() -> void:
 	if terrain_scene_path != "":
-		get_tree().change_scene_to_file(terrain_scene_path)
+		get_tree().change_scene_to_file("res://level/level_blocs.tscn")
