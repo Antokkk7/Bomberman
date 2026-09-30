@@ -1,8 +1,6 @@
 class_name LevelBlocs
 extends Node3D
 
-
-
 signal level_built
 signal block_destroyed(cell: Vector2i, world_position: Vector3)
 
@@ -10,13 +8,16 @@ enum Cell { EMPTY, SOLID, BLOCK }
 
 const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
-@export var cell_size := 1.0  # doit correspondre a l'espacement utilisé quand la scene a été construite
+## Espacement entre deux cases (doit correspondre à la scène)
+@export var cell_size := 1.0
+## Scène du monstre à faire apparaître sur chaque EnemySpawn
+@export var enemy_scene: PackedScene
 
 var _width := 0
 var _height := 0
 var _cells := PackedInt32Array()
-var _block_nodes := {}      # Vector2i -> StaticBody3D (TOUS les blocs cassables, meme deja détruits)
-var _player_spawns := {}    # numero joueur (1..4) -> Vector2i
+var _block_nodes := {}      # Vector2i -> StaticBody3D (aussi les blocs détruits)
+var _player_spawns := {}    # numéro joueur (1-2) -> Vector2i
 var _enemy_spawns: Array[Vector2i] = []
 
 @onready var _blocks_root: Node3D = $Blocks
@@ -26,13 +27,11 @@ var _enemy_spawns: Array[Vector2i] = []
 func _ready() -> void:
 	add_to_group("level")
 	_scan_scene()
+	spawn_enemies()
 	level_built.emit()
 
 
-
-# lecture de la scene 
-# regarde tout ce qui est deja pose sous Blocks/ et Spawns/ et en deduit
-# la grille logique + les points de spawn. c'est appelé une fois au _ready
+# construit la grille et les points de spawn à partir des nodes de la scène
 func _scan_scene() -> void:
 	var max_x := 0
 	var max_y := 0
@@ -41,7 +40,7 @@ func _scan_scene() -> void:
 	for child in _blocks_root.get_children():
 		var parts := (child.name as String).split("_")
 		if parts.size() != 3 or parts[0] != "Cell":
-			continue  # au cas ou quelqu'un rajoute un node a la main avec un autre nom
+			continue
 		var cx := int(parts[1])
 		var cy := int(parts[2])
 		var t: Cell = Cell.EMPTY
@@ -65,7 +64,7 @@ func _scan_scene() -> void:
 		var node: Node3D = f[2]
 		_set_cell(cell, t)
 		if t == Cell.BLOCK:
-			_block_nodes[cell] = node  # on garde meme apres destruction, pour pouvoir reset()
+			_block_nodes[cell] = node
 
 	for child in _spawns_root.get_children():
 		var n := child.name as String
@@ -76,9 +75,17 @@ func _scan_scene() -> void:
 			_enemy_spawns.append(world_to_cell(child.global_position))
 
 
-# remet tous les blocs cassés en place (pour recommencer une partie sans
-# recharger toute la scene). l'autre version appelait ca "build()", on
-# garde le meme nom en alias plus bas pour pas casser vos scripts
+func spawn_enemies() -> void:
+	if enemy_scene == null:
+		push_warning("LevelBlocs: enemy_scene n'est pas assignée")
+		return
+	for cell in _enemy_spawns:
+		var enemy := enemy_scene.instantiate() as Node3D
+		add_child(enemy)  # dans l'arbre avant de placer (global_position)
+		enemy.global_position = cell_to_world(cell)
+
+
+# remet tous les blocs détruits en place (il faut qu'on en parle)
 func reset_blocks() -> void:
 	for cell in _block_nodes.keys():
 		var node: StaticBody3D = _block_nodes[cell]
@@ -94,13 +101,11 @@ func reset_blocks() -> void:
 			shape.disabled = false
 
 
-
 func build() -> void:
 	reset_blocks()
 
 
-
-# coordonnées (identique a l'autre version)
+# --- coordonnées ---
 
 func cell_to_local(cell: Vector2i) -> Vector3:
 	return Vector3(
@@ -124,7 +129,7 @@ func snap_to_cell_center(world_position: Vector3) -> Vector3:
 	return cell_to_world(world_to_cell(world_position))
 
 
-# infos sur la grille 
+# --- infos sur la grille ---
 
 func get_size() -> Vector2i:
 	return Vector2i(_width, _height)
@@ -185,9 +190,7 @@ func get_enemy_spawn_cells() -> Array[Vector2i]:
 	return _enemy_spawns
 
 
-
-# destruction / explosions (identique niveau logique, mais on cache/désactive
-# le vrai node au lieu d'en générer/supprimer un)
+# --- destruction / explosions ---
 
 func destroy_block(cell: Vector2i) -> bool:
 	if get_cell(cell) != Cell.BLOCK:
@@ -224,8 +227,7 @@ func explode(origin: Vector2i, blast_range: int) -> Array[Vector2i]:
 	return cells
 
 
-# ici pas de queue_free, on desactive juste, comme ca reset_blocks() peut
-# tout remettre en place plus tard sans avoir a re-instancier des scenes
+# le bloc est caché et non supprimé, pour pouvoir le remettre avec reset_blocks()
 func _animate_destroy(node: StaticBody3D) -> void:
 	var shape := node.get_node_or_null("Shape") as CollisionShape3D
 	if shape:

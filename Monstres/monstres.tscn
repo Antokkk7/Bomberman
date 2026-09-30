@@ -1,17 +1,28 @@
 [gd_scene format=3 uid="uid://joly2qe1hjw1"]
 
 [ext_resource type="Script" uid="uid://dbapwbggw4ovb" path="res://Monstres/monstres.gd" id="1_5voum"]
+[ext_resource type="PackedScene" uid="uid://darri0bf5u6sf" path="res://Monstres/mesh/glorpAnimv.gltf" id="2_glorp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q7wfw"]
+radius = 0.3
+height = 0.8
 
-[node name="Monstres" type="CharacterBody3D" unique_id=1819894964 groups=["monstre"]]
-transform = Transform3D(1.9106853e-15, 4.3711385e-08, -0.99999994, 0.9999999, -4.3711385e-08, 0, -4.3711385e-08, -0.99999994, -4.3711385e-08, 0, 0, 0)
+[sub_resource type="SphereShape3D" id="SphereShape3D_hit"]
+radius = 0.55
+
+[node name="Monstres" type="CharacterBody3D" groups=["monstre"]]
 script = ExtResource("1_5voum")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1488377871]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("CapsuleShape3D_q7wfw")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=369484550]
-transform = Transform3D(-2.1855694e-08, 0.5, -1.7763568e-15, 2.1855696e-08, -1.7763568e-15, -0.49999994, -0.49999994, -2.185569e-08, -2.1855696e-08, -2.3598886e-08, -0.23987955, -2.3598883e-08)
+[node name="Model" parent="." instance=ExtResource("2_glorp")]
+transform = Transform3D(-0.3, 0, -2.6226828e-08, 0, 0.3, 0, 2.6226828e-08, 0, -0.3, 0, 0.39, 0)
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1172031413]
+[node name="HitArea" type="Area3D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("SphereShape3D_hit")
