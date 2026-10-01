@@ -1,11 +1,7 @@
 [gd_scene format=3 uid="uid://dimehy5in2va0"]
 
 [ext_resource type="Script" uid="uid://daex4xjkescw" path="res://bombe/bombe.gd" id="1_mpodx"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_mpodx"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mpodx"]
-albedo_color = Color(0, 0, 0, 1)
+[ext_resource type="PackedScene" uid="uid://dvxgt0gmbw0xq" path="res://Assets/cherryBomb.fbx" id="2_cherry"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qy0pg"]
 
@@ -16,10 +12,9 @@ script = ExtResource("1_mpodx")
 wait_time = 5.0
 one_shot = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1473702359]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
-mesh = SubResource("SphereMesh_mpodx")
-surface_material_override/0 = SubResource("StandardMaterial3D_mpodx")
+[node name="Visual" type="Node3D" parent="." unique_id=22894202]
+
+[node name="CherryBomb" parent="Visual" unique_id=1343642790 instance=ExtResource("2_cherry")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=890342733]
 shape = SubResource("SphereShape3D_qy0pg")

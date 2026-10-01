@@ -1,56 +1,33 @@
 extends Area3D
 class_name Bomb
 
-## Script de bombe pour un Bomberman en 3D, basé sur Area3D.
-## À attacher à la racine (Area3D) de la scène "Bomb.tscn".
-##
-## Structure de scène attendue :
-## Bomb (Area3D, ce script)
-## ├── MeshInstance3D (le modèle de la bombe)
-## ├── CollisionShape3D (forme = 1 case de la grille, sert à détecter
-## │                      le joueur qui marche dessus / en sort)
-## └── bomb_timer (Timer)
-##
-## Important : le joueur doit être un "body" physique (CharacterBody3D
-## par ex.) avec sa collision sur une couche que cette Area3D "monitor".
-##
-## L'explosion et la destruction des murs cassables passent par la grille
-## logique de LevelBlocs (recherché via le groupe "level"), pas par des
-## requêtes physiques directes sur les murs.
-
-## Temps avant explosion (secondes)
 @export var fuse_time: float = 3.0
-## Portée de l'explosion (nombre de cases dans chaque direction)
+## Portée en nombre de cases
 @export var explosion_range: int = 2
-## Taille d'une case de la grille (utilisée seulement en secours si aucun
-## LevelBlocs n'est trouvé dans la scène - sinon on prend son cell_size)
+## Utilisé seulement si aucun LevelBlocs n'est trouvé
 @export var cell_size: float = 0.5
-## Dégâts infligés
 @export var damage: int = 1
-## Scène de l'effet d'explosion (optionnel)
+## Taille du modèle par rapport à une case
+@export var model_size_ratio: float = 0.8
 @export var explosion_effect_scene: PackedScene = preload("res://bombe/explosion_fx.tscn")
-## Hauteur à laquelle on affiche le feu
 @export var explosion_effect_height: float = 1.0
-## Délai entre deux cases successives 
-@export var spread_delay_per_cell: float = 0.1
-## Le joueur qui a posé la bombe (pour lui rendre son stock de bombes)
+## Délai de propagation entre deux cases
+@export var spread_delay_per_cell: float = 0.07
+
 var owner_player: Node = null
 
 @onready var timer: Timer = $bomb_timer
-@onready var mesh: MeshInstance3D = $MeshInstance3D
+@onready var mesh: Node3D = $Visual
 @onready var collision: CollisionShape3D = $CollisionShape3D
 
 var _has_exploded: bool = false
-# Corps actuellement "excusés" de la collision (le joueur qui vient de poser
-# la bombe, tant qu'il n'a pas quitté la case au moins une fois)
+# Le poseur peut sortir de la case sans être bloqué
 var _bodies_allowed_through: Array = []
 
 func _ready() -> void:
 	add_to_group("bombs")
 
-	# La bombe est placée au niveau des "pieds" du joueur (y=0 dans son
-	# repère) ; on la remonte de son propre rayon pour qu'elle repose sur
-	# le sol au lieu d'être à moitié enfoncée dedans.
+	# Remonte la bombe pour qu'elle repose sur le sol
 	if collision and collision.shape is SphereShape3D:
 		var r: float = (collision.shape as SphereShape3D).radius
 		global_transform.origin.y += r
@@ -60,8 +37,6 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
-	# Le joueur qui vient de poser la bombe peut sortir de sa case
-	# librement, tant qu'il n'y est pas déjà.
 	if owner_player:
 		_bodies_allowed_through.append(owner_player)
 
@@ -70,7 +45,38 @@ func _ready() -> void:
 	timer.timeout.connect(_on_timeout)
 	timer.start()
 
+	_fit_model()
 	_pulse_animation()
+
+# Redimensionne et centre le modèle pour qu'il tienne dans une case
+func _fit_model() -> void:
+	if mesh == null or mesh.get_child_count() == 0:
+		return
+	var model := mesh.get_child(0) as Node3D
+	if model == null:
+		return
+
+	var bounds := AABB()
+	var has_bounds := false
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		var rel: Transform3D = model.global_transform.affine_inverse() * m.global_transform
+		var box: AABB = rel * m.get_aabb()
+		bounds = box if not has_bounds else bounds.merge(box)
+		has_bounds = true
+	if not has_bounds:
+		return
+
+	var unit: float = cell_size
+	var level := _get_level()
+	if level:
+		unit = level.cell_size
+	var biggest: float = maxf(bounds.size.x, maxf(bounds.size.y, bounds.size.z))
+	if biggest <= 0.0:
+		return
+	var s: float = unit * model_size_ratio / biggest
+	model.scale = Vector3.ONE * s
+	model.position = -bounds.get_center() * s
 
 func _pulse_animation() -> void:
 	if mesh == null:
@@ -80,9 +86,6 @@ func _pulse_animation() -> void:
 	tween.tween_property(mesh, "scale", Vector3(1.15, 1.15, 1.15), 0.3)
 	tween.tween_property(mesh, "scale", Vector3(1.0, 1.0, 1.0), 0.3)
 
-## Gère le "blocage" : un corps qui entre est repoussé/bloqué,
-## sauf s'il fait partie de la liste des corps autorisés (celui qui
-## vient de poser la bombe, tant qu'il n'est pas ressorti).
 func _on_body_entered(body: Node3D) -> void:
 	if _has_exploded:
 		return
@@ -91,14 +94,11 @@ func _on_body_entered(body: Node3D) -> void:
 	_block_body(body)
 
 func _on_body_exited(body: Node3D) -> void:
-	# Dès que le poseur est sorti de la case une fois, la bombe redevient
-	# solide pour lui aussi (comportement classique Bomberman).
+	# Une fois sorti, le poseur est bloqué comme les autres
 	if body in _bodies_allowed_through:
 		_bodies_allowed_through.erase(body)
 
-## Empêche le corps d'avancer dans la case de la bombe.
-## Comme une Area3D ne bloque pas physiquement, on repousse le corps
-## à l'extérieur en annulant son déplacement.
+# Une Area3D ne bloque pas : on repousse le corps vers l'extérieur
 func _block_body(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		var dir := (body.global_transform.origin - global_transform.origin)
@@ -108,26 +108,22 @@ func _block_body(body: Node3D) -> void:
 		else:
 			dir = Vector3.FORWARD
 		body.global_transform.origin += dir * 0.05
-		# Alternative plus propre : gérer le blocage directement dans le
-		# script du joueur avec get_overlapping_bodies() avant de bouger.
 
 func _on_timeout() -> void:
 	explode()
 
-## Cherche le node LevelBlocs de la scène (groupe "level").
 func _get_level() -> Node:
 	var levels := get_tree().get_nodes_in_group("level")
 	if levels.size() > 0:
 		return levels[0]
 	return null
 
-## Déclenche l'explosion (appelable aussi de l'extérieur pour la réaction en chaîne)
+## Appelable de l'extérieur (réaction en chaîne)
 func explode() -> void:
 	if _has_exploded:
 		return
 	_has_exploded = true
 
-	# Plus personne n'est bloqué une fois que ça explose
 	monitoring = false
 	if collision:
 		collision.disabled = true
@@ -140,17 +136,14 @@ func explode() -> void:
 
 	var level := _get_level()
 	if level:
-		# On passe par la grille logique de LevelBlocs : elle sait déjà
-		# où sont les murs, s'arrête dessus, et casse les blocs cassables
-		# (destroy_block) correctement - on ne devine plus rien nous-mêmes.
+		# LevelBlocs gère les murs et casse les blocs
 		var origin_cell: Vector2i = level.world_to_cell(origin)
 		var cells: Array = level.explode(origin_cell, explosion_range)
 		for c in cells:
 			affected_positions.append(level.cell_to_world(c))
 	else:
-		# Secours si aucun LevelBlocs trouvé : explosion en croix classique
-		# sans détection de murs (mieux que rien, mais moins précis).
-		push_warning("Bomb: aucun node dans le groupe 'level' trouvé, explosion en secours sans destruction de murs.")
+		# Secours : croix simple, sans détection de murs
+		push_warning("Bomb: aucun node dans le groupe 'level', explosion de secours.")
 		var directions: Array[Vector3] = [
 			Vector3.ZERO,
 			Vector3(1, 0, 0), Vector3(-1, 0, 0),
@@ -162,7 +155,6 @@ func explode() -> void:
 					break
 				affected_positions.append(origin + dir * cell_size * float(i))
 
-	# Distance pour calc le nbr de cases entre la bombe et chaque flamme
 	var unit: float = cell_size
 	if level:
 		unit = level.cell_size
@@ -171,17 +163,16 @@ func explode() -> void:
 		var cells_away: float = Vector2(origin.x, origin.z).distance_to(Vector2(pos.x, pos.z)) / unit
 		_spawn_explosion_segment(pos, roundf(cells_away) * spread_delay_per_cell)
 
-	#await get_tree().create_timer(0.5).timeout
-	var tree := get_tree()
+	# La position exacte de la bombe est incluse : son centre peut être décalé
+	# par rapport au centre de la case de la grille
+	var damage_positions := affected_positions.duplicate()
+	damage_positions.append(origin)
+	_apply_damage(damage_positions, unit)
 
+	var tree := get_tree()
 	if tree != null:
-		
 		queue_free()
 
-## Fait apparaître un segment d'explosion à une position donnée et
-## applique les dégâts / déclenche les bombes voisines (chaîne).
-## La destruction des murs est déjà gérée par LevelBlocs.explode() ;
-## ici on ne s'occupe que des corps physiques (joueurs, autres bombes).
 func _spawn_explosion_segment(pos: Vector3, delay: float = 0.0) -> void:
 	if explosion_effect_scene:
 		var fx = explosion_effect_scene.instantiate()
@@ -189,31 +180,32 @@ func _spawn_explosion_segment(pos: Vector3, delay: float = 0.0) -> void:
 		get_tree().current_scene.add_child(fx)
 		fx.global_transform.origin = Vector3(pos.x, explosion_effect_height, pos.z)
 
-	#var space_state := get_world_3d().direct_space_state
+# Blesse une seule fois chaque corps touché et déclenche les bombes voisines
+func _apply_damage(positions: Array, unit: float) -> void:
 	var world := get_world_3d()
 	if world == null:
 		return
-		
 	var space_state := world.direct_space_state
 
-	var params := PhysicsShapeQueryParameters3D.new()
-	var shape := SphereShape3D.new()
-	shape.radius = cell_size * 0.4
-	params.shape = shape
-	params.transform = Transform3D(Basis(), pos)
-	params.collide_with_areas = true
-	params.collide_with_bodies = true
-	params.exclude = [self]
+	# Boîte couvrant toute la case, à hauteur du joueur
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(unit * 0.9, 1.0, unit * 0.9)
 
-	var results := space_state.intersect_shape(params, 16)
+	var hit := {}
+	for pos in positions:
+		var params := PhysicsShapeQueryParameters3D.new()
+		params.shape = shape
+		params.transform = Transform3D(Basis(), Vector3(pos.x, global_position.y, pos.z))
+		params.collide_with_areas = true
+		params.collide_with_bodies = true
+		params.exclude = [self]
+		for result in space_state.intersect_shape(params, 16):
+			hit[result.collider] = true
 
-	for result in results:
-		var collider = result.collider
+	for collider in hit.keys():
 		if collider == self:
 			continue
-
 		if collider.has_method("take_damage"):
 			collider.take_damage(damage)
-
 		if collider.is_in_group("bombs") and collider.has_method("explode"):
 			collider.explode()
