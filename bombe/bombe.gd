@@ -13,6 +13,8 @@ class_name Bomb
 @export var explosion_effect_height: float = 1.0
 ## Délai de propagation entre deux cases
 @export var spread_delay_per_cell: float = 0.07
+## Vitesse de la bombe après un coup de pied (unités par seconde)
+@export var kick_speed: float = 6.0
 
 var owner_player: Node = null
 
@@ -23,6 +25,9 @@ var owner_player: Node = null
 var _has_exploded: bool = false
 # Le poseur peut sortir de la case sans être bloqué
 var _bodies_allowed_through: Array = []
+var _sliding: bool = false
+var _slide_dir: Vector3 = Vector3.ZERO
+var _slide_target: Vector3 = Vector3.ZERO
 
 func _ready() -> void:
 	add_to_group("bombs")
@@ -86,6 +91,49 @@ func _pulse_animation() -> void:
 	tween.tween_property(mesh, "scale", Vector3(1.15, 1.15, 1.15), 0.3)
 	tween.tween_property(mesh, "scale", Vector3(1.0, 1.0, 1.0), 0.3)
 
+## Envoie la bombe en glissant dans la direction donnée, jusqu'à un obstacle
+func kick(direction: Vector3) -> void:
+	if _has_exploded or _sliding:
+		return
+	direction.y = 0.0
+	if direction.length() < 0.001:
+		return
+	_slide_dir = direction.normalized()
+	var next := global_position + _slide_dir * cell_size
+	if _is_blocked_at(next):
+		return
+	_slide_target = next
+	_sliding = true
+
+func _physics_process(delta: float) -> void:
+	if not _sliding:
+		return
+	global_position = global_position.move_toward(_slide_target, kick_speed * delta)
+	if global_position.distance_to(_slide_target) < 0.001:
+		global_position = _slide_target
+		var next := global_position + _slide_dir * cell_size
+		if _is_blocked_at(next):
+			_sliding = false
+		else:
+			_slide_target = next
+
+# Mur, bloc, autre bombe ou personnage/monstre à cette position
+func _is_blocked_at(pos: Vector3) -> bool:
+	var params := PhysicsShapeQueryParameters3D.new()
+	var shape := SphereShape3D.new()
+	shape.radius = cell_size * 0.3
+	params.shape = shape
+	params.transform = Transform3D(Basis(), pos)
+	params.collide_with_areas = true
+	params.collide_with_bodies = true
+	params.exclude = [self]
+	for result in get_world_3d().direct_space_state.intersect_shape(params, 8):
+		var c = result.collider
+		if c.is_in_group("solid_wall") or c.is_in_group("destructible_block") \
+				or c.is_in_group("bombs") or c is CharacterBody3D:
+			return true
+	return false
+
 func _on_body_entered(body: Node3D) -> void:
 	if _has_exploded:
 		return
@@ -132,6 +180,11 @@ func explode() -> void:
 		owner_player.on_bomb_exploded()
 
 	var origin: Vector3 = global_transform.origin
+	if _sliding:
+		# Explose en plein vol : recale sur la grille
+		origin.x = snappedf(origin.x, cell_size)
+		origin.z = snappedf(origin.z, cell_size)
+		_sliding = false
 	var affected_positions: Array[Vector3] = []
 
 	var level := _get_level()

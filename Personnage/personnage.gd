@@ -1,38 +1,19 @@
 extends CharacterBody3D
 class_name Player
 
-## Script du joueur pour un Bomberman 3D en vue isométrique fixe.
-## Déplacement case par case sur une grille, avec interpolation fluide.
-##
-## Structure de scène attendue :
-## Player (CharacterBody3D, ce script)
-## ├── MeshInstance3D (le modèle du personnage)
-## └── CollisionShape3D
-
-## Taille d'une case de la grille (doit être identique à celle du niveau -
-## voir cell_size dans level_blocs.gd, et à celle de Bomb.gd)
+## Doit correspondre à la grille du niveau et de la bombe
 @export var cell_size: float = 0.5
-## Durée du déplacement d'une case à l'autre (secondes).
-## Plus petit = plus rapide/réactif.
+## Durée du déplacement d'une case à l'autre
 @export var move_duration: float = 0.08
-## Scène de la bombe à instancier
 @export var bomb_scene: PackedScene
-## Nombre de bombes que le joueur peut poser en même temps
 @export var max_bombs: int = 1
-## Référence à la caméra isométrique fixe (optionnel).
-## Si assignée, les directions "haut/bas/gauche/droite" sont recalculées
-## selon l'angle de vue de la caméra pour rester intuitives à l'écran.
+## Caméra utilisée pour orienter les directions (optionnel)
 @export var camera_path: NodePath
-# Les PV de base du joueur
 @export var PV: Control
-## Point de spawn où le joueur réapparaît après un dégât (optionnel).
-## Si non assigné, la position de départ du joueur au lancement de la
-## partie est utilisée automatiquement comme point de spawn.
+## Point de respawn (optionnel, sinon la position de départ)
 @export var spawn_point_path: NodePath
-## Durée d'invincibilité (secondes) juste après un respawn, pour éviter
-## de reprendre un dégât immédiatement si on réapparaît sur une case dangereuse.
 @export var invincibility_duration: float = 1.5
-## Délai (secondes) entre la mort du joueur et l'écran de défaite
+## Délai entre la mort et l'écran de défaite
 @export var defeat_delay: float = 1.0
 
 var _camera: Camera3D = null
@@ -44,8 +25,6 @@ var _is_invincible: bool = false
 var _target_position: Vector3
 var _bombs_available: int
 var _spawn_position: Vector3
-# Direction "avant" et "droite" du joueur projetées sur le sol (Y = 0),
-# recalculées une fois au démarrage à partir de la caméra si fournie.
 var _dir_forward: Vector3 = Vector3.FORWARD
 var _dir_right: Vector3 = Vector3.RIGHT
 
@@ -63,16 +42,12 @@ func _ready() -> void:
 	if _camera:
 		_dir_forward = -_camera.global_transform.basis.z
 		_dir_right = _camera.global_transform.basis.x
-	# On aligne ces directions sur les 4 axes de la grille les plus proches
 	_dir_forward = _snap_to_grid_axis(_dir_forward)
 	_dir_right = _snap_to_grid_axis(_dir_right)
 
-	# Aligner la position de départ sur la grille
 	global_transform.origin = _snap_position_to_grid(global_transform.origin)
 	_target_position = global_transform.origin
 
-	# Déterminer le point de spawn : un nœud dédié si assigné,
-	# sinon la position de départ du joueur.
 	if spawn_point_path != NodePath(""):
 		var spawn_node := get_node(spawn_point_path) as Node3D
 		if spawn_node:
@@ -82,8 +57,7 @@ func _ready() -> void:
 	else:
 		_spawn_position = global_transform.origin
 
-## Ramène un vecteur (X/Z) à l'axe de grille le plus proche parmi
-## (1,0,0), (-1,0,0), (0,0,1), (0,0,-1)
+# Ramène un vecteur sur l'axe de grille le plus proche
 func _snap_to_grid_axis(v: Vector3) -> Vector3:
 	v.y = 0
 	if abs(v.x) >= abs(v.z):
@@ -107,8 +81,6 @@ func _physics_process(delta: float) -> void:
 		_process_input()
 	_update_animation()
 
-## Cherche l'AnimationPlayer du modèle (bomberMan.glb) et met en boucle
-## les animations de déplacement.
 func _setup_animations() -> void:
 	_anim = find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if _anim == null:
@@ -127,8 +99,7 @@ func _play_anim(anim_name: String) -> void:
 	_current_anim = anim_name
 	_anim.play(anim_name, 0.1)
 
-## Joue une animation ponctuelle (pose de bombe, dégâts...) qui reprend
-## la main sur Idle/Walk jusqu'à sa fin.
+# Animation ponctuelle qui prend le pas sur Idle/Walk jusqu'à sa fin
 func _play_action_anim(anim_name: String) -> void:
 	if _anim == null or not _anim.has_animation(anim_name):
 		return
@@ -167,28 +138,26 @@ func _process_input() -> void:
 	if Input.is_action_just_pressed("place_bomb"):
 		_place_bomb()
 
-## Tente de déplacer le joueur d'une case dans la direction donnée,
-## seulement si la case de destination est libre.
+	if Input.is_action_just_pressed("kick_bomb"):
+		_kick_bomb()
+
 func _try_move(direction: Vector3) -> void:
 	var destination := global_transform.origin + direction * cell_size
 
+	# Le personnage se tourne même s'il ne peut pas avancer
+	_face_direction(direction)
 	if _is_cell_blocked(destination):
-		# On tourne quand même le personnage vers la direction visée,
-		# même s'il ne peut pas avancer.
-		_face_direction(direction)
 		return
 
-	_face_direction(direction)
 	_target_position = destination
 	_is_moving = true
 
 func _face_direction(direction: Vector3) -> void:
 	if direction.length() > 0.001:
-		# Le modèle regarde vers +Z alors que Godot considère -Z
-		# comme la direction avant.
+		# Le modèle regarde vers +Z
 		look_at(global_transform.origin - direction, Vector3.UP)
 
-## Vérifie si la case visée contient un mur ou une bombe.
+# Mur, bloc ou bombe sur la case visée
 func _is_cell_blocked(destination: Vector3) -> bool:
 	var space_state := get_world_3d().direct_space_state
 	var params := PhysicsShapeQueryParameters3D.new()
@@ -209,7 +178,6 @@ func _is_cell_blocked(destination: Vector3) -> bool:
 			return true
 	return false
 
-## Avance en douceur vers la case cible (interpolation linéaire).
 func _process_movement_tween(delta: float) -> void:
 	var current := global_transform.origin
 	var new_pos := current.move_toward(_target_position, (cell_size / move_duration) * delta)
@@ -223,19 +191,14 @@ func _place_bomb() -> void:
 	if _bombs_available <= 0:
 		return
 	if bomb_scene == null:
-		push_warning("Player: bomb_scene n'est pas assignée dans l'inspecteur.")
+		push_warning("Player: bomb_scene n'est pas assignée.")
 		return
 
-	# Direction dans laquelle regarde réellement le modèle.
 	var forward := global_transform.basis.z
 	forward.y = 0.0
 	forward = _snap_to_grid_axis(forward)
 
-	# Une case devant le personnage.
-	var target_pos := global_transform.origin + forward * cell_size
-	var cell_pos := _snap_position_to_grid(target_pos)
-
-	# Impossible de poser la bombe dans un mur, bloc ou autre bombe.
+	var cell_pos := _snap_position_to_grid(global_transform.origin + forward * cell_size)
 	if _is_cell_blocked(cell_pos):
 		return
 
@@ -247,8 +210,29 @@ func _place_bomb() -> void:
 	_bombs_available -= 1
 	_play_action_anim("PoserBombe")
 
-## Appelée par la bombe (Bomb.gd) quand elle explose, pour rendre
-## le stock de bombes disponible au joueur.
+# Envoie la bombe située devant le personnage dans sa direction
+func _kick_bomb() -> void:
+	var forward := global_transform.basis.z
+	forward.y = 0.0
+	forward = _snap_to_grid_axis(forward)
+
+	var params := PhysicsShapeQueryParameters3D.new()
+	var shape := SphereShape3D.new()
+	shape.radius = cell_size * 0.4
+	params.shape = shape
+	var front := global_transform.origin + forward * cell_size
+	params.transform = Transform3D(Basis(), front + Vector3.UP * 0.5)
+	params.collide_with_areas = true
+	params.collide_with_bodies = false
+	params.exclude = [self]
+
+	for result in get_world_3d().direct_space_state.intersect_shape(params, 8):
+		var c = result.collider
+		if c.is_in_group("bombs") and c.has_method("kick"):
+			c.kick(forward)
+			return
+
+# Appelée par la bombe pour rendre le stock
 func on_bomb_exploded() -> void:
 	_bombs_available = min(_bombs_available + 1, max_bombs)
 
@@ -274,12 +258,10 @@ func take_damage(amount: int) -> void:
 func is_dead() -> bool:
 	return _is_dead
 
-
 func start_victory() -> void:
 	_is_won = true
 	_is_moving = false
 	_play_action_anim("Victory")
-
 
 func respawn() -> void:
 	_is_moving = false
