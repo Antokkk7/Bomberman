@@ -184,7 +184,9 @@ func _try_move(direction: Vector3) -> void:
 
 func _face_direction(direction: Vector3) -> void:
 	if direction.length() > 0.001:
-		look_at(global_transform.origin + direction, Vector3.UP)
+		# Le modèle regarde vers +Z alors que Godot considère -Z
+		# comme la direction avant.
+		look_at(global_transform.origin - direction, Vector3.UP)
 
 ## Vérifie si la case visée contient un mur ou une bombe.
 func _is_cell_blocked(destination: Vector3) -> bool:
@@ -224,15 +226,16 @@ func _place_bomb() -> void:
 		push_warning("Player: bomb_scene n'est pas assignée dans l'inspecteur.")
 		return
 
-	# La bombe est placée une case devant le joueur.
-	var forward := -global_transform.basis.z
+	# Direction dans laquelle regarde réellement le modèle.
+	var forward := global_transform.basis.z
 	forward.y = 0.0
 	forward = _snap_to_grid_axis(forward)
 
+	# Une case devant le personnage.
 	var target_pos := global_transform.origin + forward * cell_size
 	var cell_pos := _snap_position_to_grid(target_pos)
 
-	# Empêche de poser une bombe dans un mur, un bloc ou une autre bombe.
+	# Impossible de poser la bombe dans un mur, bloc ou autre bombe.
 	if _is_cell_blocked(cell_pos):
 		return
 
