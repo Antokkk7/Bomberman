@@ -14,9 +14,11 @@ func _ready():
 	tween.tween_property(title, "scale", Vector2.ONE, 0.8).set_trans(Tween.TRANS_SINE)
 
 func _on_solo_button_pressed():
+	GameMode.is_multiplayer = false
 	get_tree().change_scene_to_file("res://level/level_blocs.tscn")
 
 func _on_multiplayer_button_pressed():
+	GameMode.is_multiplayer = true
 	get_tree().change_scene_to_file("res://MultiplayerMenu/multiplayerMenu.tscn")
 
 func _on_quit_button_pressed():

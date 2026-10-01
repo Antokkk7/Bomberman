@@ -15,6 +15,12 @@ const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, 
 @export var enemy_scene: PackedScene
 ## Durée de l'animation Victory avant l'écran de victoire
 @export var victory_delay := 3.0
+## Mode solo : hauteur de la caméra qui suit le joueur
+@export var follow_camera_height := 6.0
+## Mode solo : nombre de cases visibles en hauteur avant que la caméra puisse bouge
+@export var follow_visible_rows := 8.0
+## Vitesse de lissage du suivi
+@export var follow_camera_smoothing := 6.0
 @export_file("*.tscn") var victory_scene_path := "res://ui/victory_screen.tscn"
 
 var _width := 0
@@ -28,13 +34,57 @@ var _won := false
 
 @onready var _blocks_root: Node3D = $Blocks
 @onready var _spawns_root: Node3D = $Spawns
+@onready var _camera: Camera3D = $Camera3D
+@onready var _player: Node3D = get_node_or_null("Personnage")
+
+# La caméra ne suit le joueur qu'en solo 
+# en multijoueur vue du dessus only
+var _follow_camera := false
 
 
 func _ready() -> void:
 	add_to_group("level")
 	_scan_scene()
 	spawn_enemies()
+	_setup_camera()
 	level_built.emit()
+
+
+func _setup_camera() -> void:
+	_follow_camera = not GameMode.is_multiplayer and _camera != null and _player != null
+	set_process(_follow_camera)
+	if _follow_camera:
+		_camera.position.y = follow_camera_height
+		# FOV déduit de la zone voulue : on garde la hauteur de caméra
+		# et on règle le zoom indépendamment
+		var half_h := follow_visible_rows * cell_size * 0.5
+		_camera.fov = rad_to_deg(2.0 * atan(half_h / follow_camera_height))
+		_update_camera(1.0)
+
+
+func _process(delta: float) -> void:
+	if not _follow_camera:
+		return
+	if not is_instance_valid(_player):
+		return
+	_update_camera(1.0 - exp(-follow_camera_smoothing * delta))
+
+
+# Caméra vers le joueur
+func _update_camera(weight: float) -> void:
+	var target := to_local(_player.global_position)
+
+	# Moitié de la zone visible au sol
+	var half_h := _camera.position.y * tan(deg_to_rad(_camera.fov) * 0.5)
+	var vp := get_viewport().get_visible_rect().size
+	var half_w := half_h * (vp.x / maxf(vp.y, 1.0))
+
+	var max_x := maxf(_width * cell_size * 0.5 - half_w, 0.0)
+	var max_z := maxf(_height * cell_size * 0.5 - half_h, 0.0)
+	var goal := Vector2(clampf(target.x, -max_x, max_x), clampf(target.z, -max_z, max_z))
+
+	_camera.position.x = lerpf(_camera.position.x, goal.x, weight)
+	_camera.position.z = lerpf(_camera.position.z, goal.y, weight)
 
 
 # construit la grille et les points de spawn à partir des nodes de la scène
