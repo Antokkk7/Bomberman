@@ -28,7 +28,11 @@ class_name Bomb
 ## Dégâts infligés
 @export var damage: int = 1
 ## Scène de l'effet d'explosion (optionnel)
-@export var explosion_effect_scene: PackedScene
+@export var explosion_effect_scene: PackedScene = preload("res://bombe/explosion_fx.tscn")
+## Hauteur à laquelle on affiche le feu
+@export var explosion_effect_height: float = 1.0
+## Délai entre deux cases successives 
+@export var spread_delay_per_cell: float = 0.1
 ## Le joueur qui a posé la bombe (pour lui rendre son stock de bombes)
 var owner_player: Node = null
 
@@ -158,8 +162,14 @@ func explode() -> void:
 					break
 				affected_positions.append(origin + dir * cell_size * float(i))
 
+	# Distance pour calc le nbr de cases entre la bombe et chaque flamme
+	var unit: float = cell_size
+	if level:
+		unit = level.cell_size
+
 	for pos in affected_positions:
-		_spawn_explosion_segment(pos)
+		var cells_away: float = Vector2(origin.x, origin.z).distance_to(Vector2(pos.x, pos.z)) / unit
+		_spawn_explosion_segment(pos, roundf(cells_away) * spread_delay_per_cell)
 
 	#await get_tree().create_timer(0.5).timeout
 	var tree := get_tree()
@@ -172,11 +182,12 @@ func explode() -> void:
 ## applique les dégâts / déclenche les bombes voisines (chaîne).
 ## La destruction des murs est déjà gérée par LevelBlocs.explode() ;
 ## ici on ne s'occupe que des corps physiques (joueurs, autres bombes).
-func _spawn_explosion_segment(pos: Vector3) -> void:
+func _spawn_explosion_segment(pos: Vector3, delay: float = 0.0) -> void:
 	if explosion_effect_scene:
 		var fx = explosion_effect_scene.instantiate()
+		fx.start_delay = delay
 		get_tree().current_scene.add_child(fx)
-		fx.global_transform.origin = pos
+		fx.global_transform.origin = Vector3(pos.x, explosion_effect_height, pos.z)
 
 	#var space_state := get_world_3d().direct_space_state
 	var world := get_world_3d()

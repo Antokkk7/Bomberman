@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://bombe/explosion_fx.gd" id="1_fx"]
+[ext_resource type="Texture2D" path="res://Assets/sprites2D/Effect_Fire_173x193.png" id="2_tex"]
+
+[node name="ExplosionFx" type="Sprite3D"]
+billboard = 1
+shaded = false
+no_depth_test = true
+render_priority = 10
+double_sided = true
+transparent = true
+texture_filter = 0
+texture = ExtResource("2_tex")
+hframes = 6
+vframes = 5
+script = ExtResource("1_fx")
