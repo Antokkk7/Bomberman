@@ -3,18 +3,18 @@ class_name Monstre
 
 signal died
 
-## Délai avant de commencer à avancer (pendant l'anim de marche)
+## Délai avant d'avancer
 @export var windup := 1.0
-## Durée du déplacement d'une case
+## Durée d'un déplacement
 @export var move_duration := 0.6
 ## Pause entre deux déplacements
 @export var rest := 2.0
-## Dégâts infligés au joueur au contact
+## Dégâts au contact
 @export var damage := 1
-## Délai pendant lequel le joueur ne peut plus être blessé par un monstre
+## Invincibilité du joueur après un coup
 @export var damage_cooldown := 5.0
 
-# partagé entre tous les monstres
+# Partagé entre monstres
 static var _next_damage_ms := 0
 
 var level: LevelBlocs = null
@@ -37,7 +37,6 @@ func _ready() -> void:
 
 
 func _behavior_loop() -> void:
-	# attend que LevelBlocs ait placé le monstre
 	await get_tree().process_frame
 	if not is_inside_tree():
 		return
@@ -57,7 +56,7 @@ func _behavior_loop() -> void:
 			await get_tree().create_timer(rest).timeout
 			continue
 
-		# la case visée est réservée pour les autres monstres
+		# Case réservée
 		target_cell = cell + dir
 		var target_pos := _cell_position(target_cell)
 
@@ -127,7 +126,7 @@ func _play_anim(anim_name: String, restart := false) -> void:
 		return
 	_wanted_anim = anim_name
 	if _attacking:
-		return  # cycle
+		return
 	if _current_anim == anim_name and not restart:
 		return
 	_current_anim = anim_name
@@ -148,7 +147,7 @@ func _on_animation_finished(anim_name: StringName) -> void:
 	_attacking = false
 	if _dead:
 		return
-	# le joueur est toujours au contact : il réattaque même si 0 dmg avec les frames d'invincibiltié
+	# Le joueur réattaque même à 0 dmg (invincibilité)
 	for body in _hit_area.get_overlapping_bodies():
 		if body is Player:
 			_hit_player(body)
@@ -174,7 +173,7 @@ func _hit_player(player: Player) -> void:
 		player.take_damage(damage)
 
 
-# appelée par la bombe
+# Appelée par la bombe
 func take_damage(_amount: int) -> void:
 	if _dead:
 		return

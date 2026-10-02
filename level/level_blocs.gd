@@ -9,13 +9,15 @@ enum Cell { EMPTY, SOLID, BLOCK }
 
 const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
-## Espacement entre deux cases (doit correspondre à la scène)
+## Espacement des cases (= scène)
 @export var cell_size := 1.0
-## Scène du monstre à faire apparaître sur chaque EnemySpawn
+## Scène du monstre (par EnemySpawn)
 @export var enemy_scene: PackedScene
 ## Durée de l'animation Victory avant l'écran de victoire
+## Durée de l'anim Victory
 @export var victory_delay := 3.0
 ## Mode solo : hauteur de la caméra qui suit le joueur
+## Solo : hauteur de la caméra
 @export var follow_camera_height := 6.0
 ## Mode solo : nombre de cases visibles en hauteur avant que la caméra puisse bouge
 @export var follow_visible_rows := 8.0
@@ -26,8 +28,8 @@ const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, 
 var _width := 0
 var _height := 0
 var _cells := PackedInt32Array()
-var _block_nodes := {}      # Vector2i -> StaticBody3D (aussi les blocs détruits)
-var _player_spawns := {}    # numéro joueur (1-2) -> Vector2i
+var _block_nodes := {}  # cellule -> bloc
+var _player_spawns := {}  # joueur (1-2) -> cellule
 var _enemy_spawns: Array[Vector2i] = []
 var _enemies_alive := 0
 var _won := false
@@ -37,13 +39,13 @@ var _won := false
 @onready var _camera: Camera3D = $Camera3D
 @onready var _player: Node3D = get_node_or_null("Personnage")
 
-# La caméra ne suit le joueur qu'en solo 
-# en multijoueur vue du dessus only
+# Caméra de suivi : solo uniquement
 var _follow_camera := false
 
 
 func _ready() -> void:
 	add_to_group("level")
+	add_child(BonusSpawner.new())
 	_scan_scene()
 	spawn_enemies()
 	_setup_camera()
@@ -55,8 +57,7 @@ func _setup_camera() -> void:
 	set_process(_follow_camera)
 	if _follow_camera:
 		_camera.position.y = follow_camera_height
-		# FOV déduit de la zone voulue : on garde la hauteur de caméra
-		# et on règle le zoom indépendamment
+		# FOV déduit de la zone voulue
 		var half_h := follow_visible_rows * cell_size * 0.5
 		_camera.fov = rad_to_deg(2.0 * atan(half_h / follow_camera_height))
 		_update_camera(1.0)
@@ -74,7 +75,7 @@ func _process(delta: float) -> void:
 func _update_camera(weight: float) -> void:
 	var target := to_local(_player.global_position)
 
-	# Moitié de la zone visible au sol
+	# Moitié de la zone visible
 	var half_h := _camera.position.y * tan(deg_to_rad(_camera.fov) * 0.5)
 	var vp := get_viewport().get_visible_rect().size
 	var half_w := half_h * (vp.x / maxf(vp.y, 1.0))
@@ -87,7 +88,7 @@ func _update_camera(weight: float) -> void:
 	_camera.position.z = lerpf(_camera.position.z, goal.y, weight)
 
 
-# construit la grille et les points de spawn à partir des nodes de la scène
+# Construit la grille et les spawns
 func _scan_scene() -> void:
 	var max_x := 0
 	var max_y := 0
@@ -137,7 +138,7 @@ func spawn_enemies() -> void:
 		return
 	for cell in _enemy_spawns:
 		var enemy := enemy_scene.instantiate() as Monstre
-		add_child(enemy)  # dans l'arbre avant de placer (global_position)
+		add_child(enemy)
 		enemy.global_position = cell_to_world(cell)
 		enemy.died.connect(_on_enemy_died)
 		_enemies_alive += 1
@@ -161,7 +162,7 @@ func _on_enemy_died() -> void:
 		get_tree().change_scene_to_file(victory_scene_path)
 
 
-# remet tous les blocs détruits en place (il faut qu'on en parle)
+# Remet les blocs détruits en place
 func reset_blocks() -> void:
 	for cell in _block_nodes.keys():
 		var node: StaticBody3D = _block_nodes[cell]

@@ -1,13 +1,10 @@
 extends Sprite3D
 
-# Taille d'une case
 @export var cell_size: float = 1.0
-# Durée
 @export var duration: float = 0.6
-# Délai 
 var start_delay: float = 0.0
 
-# Taille du spreadsheet (c'était 173x193) je crois
+# Largeur du spritesheet (px)
 const largeur := 173.0
 
 func _ready() -> void:

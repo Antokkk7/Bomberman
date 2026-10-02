@@ -1,19 +1,19 @@
 extends CharacterBody3D
 class_name Player
 
-## Doit correspondre à la grille du niveau et de la bombe
+## Doit correspondre à la grille
 @export var cell_size: float = 0.5
-## Durée du déplacement d'une case à l'autre
+## Durée d'un déplacement
 @export var move_duration: float = 0.08
 @export var bomb_scene: PackedScene
 @export var max_bombs: int = 1
-## Caméra utilisée pour orienter les directions (optionnel)
+## Caméra pour orienter les directions (optionnel)
 @export var camera_path: NodePath
 @export var PV: Control
-## Point de respawn (optionnel, sinon la position de départ)
+## Point de respawn (optionnel)
 @export var spawn_point_path: NodePath
 @export var invincibility_duration: float = 1.5
-## Délai entre la mort et l'écran de défaite
+## Délai mort -> écran de défaite
 @export var defeat_delay: float = 1.0
 
 var _camera: Camera3D = null
@@ -29,6 +29,7 @@ var _dir_forward: Vector3 = Vector3.FORWARD
 var _dir_right: Vector3 = Vector3.RIGHT
 
 var pv: int = 3
+var _bomb_range_bonus: int = 0
 var _is_dead: bool = false
 var _is_won: bool = false
 
@@ -57,7 +58,7 @@ func _ready() -> void:
 	else:
 		_spawn_position = global_transform.origin
 
-# Ramène un vecteur sur l'axe de grille le plus proche
+# Ramène sur l'axe de grille le plus proche
 func _snap_to_grid_axis(v: Vector3) -> Vector3:
 	v.y = 0
 	if abs(v.x) >= abs(v.z):
@@ -99,7 +100,7 @@ func _play_anim(anim_name: String) -> void:
 	_current_anim = anim_name
 	_anim.play(anim_name, 0.1)
 
-# Animation ponctuelle qui prend le pas sur Idle/Walk jusqu'à sa fin
+# Animation ponctuelle prioritaire sur Idle/Walk
 func _play_action_anim(anim_name: String) -> void:
 	if _anim == null or not _anim.has_animation(anim_name):
 		return
@@ -144,7 +145,7 @@ func _process_input() -> void:
 func _try_move(direction: Vector3) -> void:
 	var destination := global_transform.origin + direction * cell_size
 
-	# Le personnage se tourne même s'il ne peut pas avancer
+	# Se tourne même sans pouvoir avancer
 	_face_direction(direction)
 	if _is_cell_blocked(destination):
 		return
@@ -157,7 +158,7 @@ func _face_direction(direction: Vector3) -> void:
 		# Le modèle regarde vers +Z
 		look_at(global_transform.origin - direction, Vector3.UP)
 
-# Mur, bloc ou bombe sur la case visée
+# Obstacle sur la case visée
 func _is_cell_blocked(destination: Vector3) -> bool:
 	var space_state := get_world_3d().direct_space_state
 	var params := PhysicsShapeQueryParameters3D.new()
@@ -206,11 +207,12 @@ func _place_bomb() -> void:
 	get_tree().current_scene.add_child(bomb)
 	bomb.global_transform.origin = cell_pos
 	bomb.owner_player = self
+	bomb.explosion_range += _bomb_range_bonus
 
 	_bombs_available -= 1
 	_play_action_anim("PoserBombe")
 
-# Envoie la bombe située devant le personnage dans sa direction
+# Envoie la bombe devant le personnage
 func _kick_bomb() -> void:
 	var forward := global_transform.basis.z
 	forward.y = 0.0
@@ -232,9 +234,16 @@ func _kick_bomb() -> void:
 			c.kick(forward)
 			return
 
-# Appelée par la bombe pour rendre le stock
+# Appelée par la bombe : rend le stock
 func on_bomb_exploded() -> void:
 	_bombs_available = min(_bombs_available + 1, max_bombs)
+
+func increase_bomb_range() -> void:
+	_bomb_range_bonus += 1
+
+func add_extra_bomb() -> void:
+	max_bombs += 1
+	_bombs_available += 1
 
 func take_damage(amount: int) -> void:
 	if _is_invincible or _is_dead or _is_won:
