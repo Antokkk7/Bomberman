@@ -46,4 +46,4 @@ func _style_button() -> void:
 
 func _on_button_pressed() -> void:
 	if terrain_scene_path != "":
-		get_tree().change_scene_to_file(terrain_scene_path)
+		get_tree().change_scene_to_file("res://Menu/menu.tscn")
