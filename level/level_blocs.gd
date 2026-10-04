@@ -40,8 +40,8 @@ var _player_spawns := {}  # joueur (1-2) -> cellule
 var _enemy_spawns: Array[Vector2i] = []
 var _enemies_alive := 0
 var _won := false
-var _health_p1: Control
-var _health_p2: Control
+var _health_p1: Health
+var _health_p2: Health
 
 @onready var _blocks_root: Node3D = $Blocks
 @onready var _spawns_root: Node3D = $Spawns
@@ -81,7 +81,6 @@ func _process(delta: float) -> void:
 	_update_camera(1.0 - exp(-follow_camera_smoothing * delta))
 
 func _setup_players() -> void:
-	# Barre de vie du joueur 1
 	_health_p1 = get_node_or_null("Health")
 
 	if _player:
@@ -89,20 +88,29 @@ func _setup_players() -> void:
 		_player.PV = _health_p1
 		_player.set_spawn_position(get_player_spawn_position(0))
 
-	# En solo : on s'arrête ici
 	if not GameMode.is_multiplayer:
 		return
 
 	# =========================
-	# BARRE DE VIE DU JOUEUR 2
+	# HEALTH JOUEUR 2
 	# =========================
 
-	_health_p2 = HEALTH_SCENE.instantiate() as Control
+	_health_p2 = HEALTH_SCENE.instantiate() as Health
 	_health_p2.name = "HealthP2"
-	add_child(_health_p2)
+	_health_p2.player_label = "J2"
 
-	# Joueur 2
+	$UI.add_child(_health_p2)
+
+	_health_p2.position = Vector2(0, 60)
+	_health_p2.visible = true
+	_health_p2.z_index = 100
+
+	# =========================
+	# JOUEUR 2
+	# =========================
+
 	var player2 := PLAYER_SCENE.instantiate() as Player
+
 	if player2 == null:
 		push_error("Impossible de créer le joueur 2.")
 		return
@@ -113,7 +121,6 @@ func _setup_players() -> void:
 
 	add_child(player2)
 
-	# Même taille que le joueur 1
 	player2.scale = _player.scale
 
 	# Skin différent pour le joueur 2
