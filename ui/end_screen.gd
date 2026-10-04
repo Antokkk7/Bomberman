@@ -21,6 +21,7 @@ class_name EndScreen
 
 
 func _ready() -> void:
+	get_viewport().size_changed.connect(_fit_to_viewport)
 	_title.text = title_text
 	_title.add_theme_color_override("font_color", title_color)
 	_subtitle.text = subtitle_text
@@ -28,6 +29,18 @@ func _ready() -> void:
 	_button.text = button_text
 	_button.pressed.connect(_on_button_pressed)
 	_style_button()
+	_fit_to_viewport()
+	await get_tree().process_frame
+	_fit_to_viewport()
+
+
+# Fix sur le viewport du W/L screen (pitié fonctionne)
+func _fit_to_viewport() -> void:
+	var s := get_viewport_rect().size
+	for c in [self, $Bg, $CenterContainer]:
+		c.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		c.position = Vector2.ZERO
+		c.size = s
 
 
 # on recolore juste le bouton pour que ca matche le titre (vert pour victoire,
