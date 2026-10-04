@@ -116,9 +116,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, -6)
 [node name="Cell_4_1" parent="Blocks" unique_id=1966344636 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, -6)
 
-[node name="Cell_5_1" parent="Blocks" unique_id=1737478635 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -6)
-
 [node name="Cell_6_1" parent="Blocks" unique_id=129651526 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -6)
 
@@ -127,9 +124,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, -6)
 
 [node name="Cell_8_1" parent="Blocks" unique_id=1179719495 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -6)
-
-[node name="Cell_9_1" parent="Blocks" unique_id=1787271693 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -6)
 
 [node name="Cell_10_1" parent="Blocks" unique_id=1782017515 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -6)
@@ -176,9 +170,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, -5)
 [node name="Cell_8_2" parent="Blocks" unique_id=1350500024 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -5)
 
-[node name="Cell_9_2" parent="Blocks" unique_id=1585665818 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -5)
-
 [node name="Cell_10_2" parent="Blocks" unique_id=2026970745 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -5)
 
@@ -212,35 +203,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5, -4)
 [node name="Cell_2_3" parent="Blocks" unique_id=140875939 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.5, -4)
 
-[node name="Cell_3_3" parent="Blocks" unique_id=1034326406 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, -4)
-
-[node name="Cell_4_3" parent="Blocks" unique_id=1879528631 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, -4)
-
-[node name="Cell_5_3" parent="Blocks" unique_id=1967884816 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -4)
-
-[node name="Cell_6_3" parent="Blocks" unique_id=1943604892 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -4)
-
-[node name="Cell_7_3" parent="Blocks" unique_id=1609967557 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, -4)
-
 [node name="Cell_8_3" parent="Blocks" unique_id=1499455424 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -4)
-
-[node name="Cell_9_3" parent="Blocks" unique_id=1400747661 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -4)
-
-[node name="Cell_10_3" parent="Blocks" unique_id=2122835758 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -4)
-
-[node name="Cell_11_3" parent="Blocks" unique_id=344827103 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -4)
-
-[node name="Cell_12_3" parent="Blocks" unique_id=753253861 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, -4)
 
 [node name="Cell_13_3" parent="Blocks" unique_id=658816613 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -4)
@@ -269,26 +233,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5, -3)
 [node name="Cell_2_4" parent="Blocks" unique_id=1921214975 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.5, -3)
 
-[node name="Cell_3_4" parent="Blocks" unique_id=1633430174 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, -3)
-
 [node name="Cell_4_4" parent="Blocks" unique_id=650138157 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, -3)
-
-[node name="Cell_5_4" parent="Blocks" unique_id=1717980060 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -3)
 
 [node name="Cell_6_4" parent="Blocks" unique_id=609048742 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -3)
 
-[node name="Cell_7_4" parent="Blocks" unique_id=1205825703 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, -3)
-
 [node name="Cell_8_4" parent="Blocks" unique_id=1302633708 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -3)
-
-[node name="Cell_9_4" parent="Blocks" unique_id=1811686366 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -3)
 
 [node name="Cell_10_4" parent="Blocks" unique_id=1632359488 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -3)
@@ -299,20 +251,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -3)
 [node name="Cell_12_4" parent="Blocks" unique_id=487734336 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, -3)
 
-[node name="Cell_13_4" parent="Blocks" unique_id=2031361613 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -3)
-
 [node name="Cell_14_4" parent="Blocks" unique_id=859798434 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, -3)
 
-[node name="Cell_15_4" parent="Blocks" unique_id=197685720 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, -3)
-
 [node name="Cell_16_4" parent="Blocks" unique_id=232758210 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.5, -3)
-
-[node name="Cell_17_4" parent="Blocks" unique_id=2059852112 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, -3)
 
 [node name="Cell_18_4" parent="Blocks" unique_id=1101090369 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5, -3)
@@ -326,26 +269,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5, -2)
 [node name="Cell_2_5" parent="Blocks" unique_id=1558468604 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.5, -2)
 
-[node name="Cell_3_5" parent="Blocks" unique_id=164087358 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, -2)
-
-[node name="Cell_4_5" parent="Blocks" unique_id=1510513356 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, -2)
-
-[node name="Cell_5_5" parent="Blocks" unique_id=555620204 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -2)
-
-[node name="Cell_6_5" parent="Blocks" unique_id=1983086440 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -2)
-
-[node name="Cell_7_5" parent="Blocks" unique_id=14565022 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, -2)
-
 [node name="Cell_8_5" parent="Blocks" unique_id=1094457394 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -2)
-
-[node name="Cell_9_5" parent="Blocks" unique_id=1226836079 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2)
 
 [node name="Cell_10_5" parent="Blocks" unique_id=2065513410 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -2)
@@ -355,21 +280,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -2)
 
 [node name="Cell_12_5" parent="Blocks" unique_id=1932738605 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, -2)
-
-[node name="Cell_13_5" parent="Blocks" unique_id=1037142064 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -2)
-
-[node name="Cell_14_5" parent="Blocks" unique_id=1890804106 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, -2)
-
-[node name="Cell_15_5" parent="Blocks" unique_id=453583944 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, -2)
-
-[node name="Cell_16_5" parent="Blocks" unique_id=1893998407 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.5, -2)
-
-[node name="Cell_17_5" parent="Blocks" unique_id=2091652156 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, -2)
 
 [node name="Cell_18_5" parent="Blocks" unique_id=947236431 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5, -2)
@@ -410,20 +320,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -1)
 [node name="Cell_12_6" parent="Blocks" unique_id=605917473 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, -1)
 
-[node name="Cell_13_6" parent="Blocks" unique_id=433652716 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -1)
-
 [node name="Cell_14_6" parent="Blocks" unique_id=1774792816 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, -1)
 
-[node name="Cell_15_6" parent="Blocks" unique_id=61887376 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, -1)
-
 [node name="Cell_16_6" parent="Blocks" unique_id=1442378857 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.5, -1)
-
-[node name="Cell_17_6" parent="Blocks" unique_id=1468828096 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, -1)
 
 [node name="Cell_18_6" parent="Blocks" unique_id=1241320548 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5, -1)
@@ -431,26 +332,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5, -1)
 [node name="Cell_0_7" parent="Blocks" unique_id=975077931 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5, 0)
 
-[node name="Cell_1_7" parent="Blocks" unique_id=539604942 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5, 0)
-
-[node name="Cell_2_7" parent="Blocks" unique_id=1613593222 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.5, 0)
-
-[node name="Cell_3_7" parent="Blocks" unique_id=1751541607 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 0)
-
-[node name="Cell_4_7" parent="Blocks" unique_id=1401508182 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 0)
-
 [node name="Cell_5_7" parent="Blocks" unique_id=247496563 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 0)
-
-[node name="Cell_6_7" parent="Blocks" unique_id=1497583303 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, 0)
-
-[node name="Cell_7_7" parent="Blocks" unique_id=1773517585 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 0)
 
 [node name="Cell_11_7" parent="Blocks" unique_id=1709055681 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0)
@@ -479,14 +362,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5, 0)
 [node name="Cell_0_8" parent="Blocks" unique_id=430388297 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5, 1)
 
-[node name="Cell_1_8" parent="Blocks" unique_id=228689248 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5, 1)
-
 [node name="Cell_2_8" parent="Blocks" unique_id=1938809782 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.5, 1)
-
-[node name="Cell_3_8" parent="Blocks" unique_id=613160788 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 1)
 
 [node name="Cell_4_8" parent="Blocks" unique_id=1978633918 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 1)
@@ -533,18 +410,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5, 1)
 [node name="Cell_0_9" parent="Blocks" unique_id=1830181382 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5, 2)
 
-[node name="Cell_1_9" parent="Blocks" unique_id=753701460 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5, 2)
-
-[node name="Cell_2_9" parent="Blocks" unique_id=352196455 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.5, 2)
-
-[node name="Cell_3_9" parent="Blocks" unique_id=1103707447 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 2)
-
-[node name="Cell_4_9" parent="Blocks" unique_id=1061668524 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 2)
-
 [node name="Cell_5_9" parent="Blocks" unique_id=1167431511 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 2)
 
@@ -562,21 +427,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2)
 
 [node name="Cell_10_9" parent="Blocks" unique_id=687562622 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 2)
-
-[node name="Cell_11_9" parent="Blocks" unique_id=1604419010 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 2)
-
-[node name="Cell_12_9" parent="Blocks" unique_id=2051321322 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 2)
-
-[node name="Cell_13_9" parent="Blocks" unique_id=1170069411 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 2)
-
-[node name="Cell_14_9" parent="Blocks" unique_id=577714290 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, 2)
-
-[node name="Cell_15_9" parent="Blocks" unique_id=64882719 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, 2)
 
 [node name="Cell_16_9" parent="Blocks" unique_id=1526088254 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.5, 2)
@@ -602,14 +452,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 3)
 [node name="Cell_4_10" parent="Blocks" unique_id=831366092 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 3)
 
-[node name="Cell_5_10" parent="Blocks" unique_id=950769297 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 3)
-
 [node name="Cell_6_10" parent="Blocks" unique_id=1023841116 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, 3)
-
-[node name="Cell_7_10" parent="Blocks" unique_id=1385856209 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 3)
 
 [node name="Cell_8_10" parent="Blocks" unique_id=300849278 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 3)
@@ -620,20 +464,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 3)
 [node name="Cell_10_10" parent="Blocks" unique_id=1482666039 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 3)
 
-[node name="Cell_11_10" parent="Blocks" unique_id=1818355134 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 3)
-
 [node name="Cell_12_10" parent="Blocks" unique_id=716310220 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 3)
 
-[node name="Cell_13_10" parent="Blocks" unique_id=1940044267 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 3)
-
 [node name="Cell_14_10" parent="Blocks" unique_id=1278477973 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, 3)
-
-[node name="Cell_15_10" parent="Blocks" unique_id=2030815960 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, 3)
 
 [node name="Cell_16_10" parent="Blocks" unique_id=144765659 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.5, 3)
@@ -659,14 +494,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 4)
 [node name="Cell_4_11" parent="Blocks" unique_id=401504209 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 4)
 
-[node name="Cell_5_11" parent="Blocks" unique_id=1760231225 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 4)
-
 [node name="Cell_6_11" parent="Blocks" unique_id=2018456935 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, 4)
-
-[node name="Cell_7_11" parent="Blocks" unique_id=1959789645 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 4)
 
 [node name="Cell_8_11" parent="Blocks" unique_id=886958398 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 4)
@@ -676,21 +505,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 4)
 
 [node name="Cell_10_11" parent="Blocks" unique_id=191925603 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 4)
-
-[node name="Cell_11_11" parent="Blocks" unique_id=1067390162 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 4)
-
-[node name="Cell_12_11" parent="Blocks" unique_id=115412427 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 4)
-
-[node name="Cell_13_11" parent="Blocks" unique_id=2014333731 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 4)
-
-[node name="Cell_14_11" parent="Blocks" unique_id=1958742320 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, 4)
-
-[node name="Cell_15_11" parent="Blocks" unique_id=940266992 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, 4)
 
 [node name="Cell_16_11" parent="Blocks" unique_id=6662340 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.5, 4)
@@ -713,14 +527,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 5)
 [node name="Cell_4_12" parent="Blocks" unique_id=386472415 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 5)
 
-[node name="Cell_5_12" parent="Blocks" unique_id=2136893948 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 5)
-
 [node name="Cell_6_12" parent="Blocks" unique_id=193463452 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, 5)
-
-[node name="Cell_7_12" parent="Blocks" unique_id=939366907 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 5)
 
 [node name="Cell_8_12" parent="Blocks" unique_id=452507795 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 5)
@@ -761,15 +569,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 6)
 [node name="Cell_4_13" parent="Blocks" unique_id=1141727056 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 6)
 
-[node name="Cell_5_13" parent="Blocks" unique_id=647601941 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 6)
-
-[node name="Cell_6_13" parent="Blocks" unique_id=921717712 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, 6)
-
-[node name="Cell_7_13" parent="Blocks" unique_id=768549123 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 6)
-
 [node name="Cell_8_13" parent="Blocks" unique_id=465266369 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 6)
 
@@ -787,12 +586,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 6)
 
 [node name="Cell_13_13" parent="Blocks" unique_id=970613923 instance=ExtResource("block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 6)
-
-[node name="Cell_14_13" parent="Blocks" unique_id=1717233366 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, 6)
-
-[node name="Cell_15_13" parent="Blocks" unique_id=1914363494 instance=ExtResource("block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, 6)
 
 [node name="Cell_18_13" parent="Blocks" unique_id=1850167972 instance=ExtResource("wall")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5, 6)
@@ -859,8 +652,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5, 7)
 [node name="PlayerSpawn1" type="Marker3D" parent="Spawns" unique_id=1122713943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -6)
 
-[node name="PlayerSpawn2" type="Marker3D" parent="Spawns" unique_id=980168540]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 6)
+[node name="PlayerSpawn2" type="Marker3D" parent="Spawns" unique_id=2002088528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.245277, 0, 6.0186253)
 
 [node name="EnemySpawn0" type="Marker3D" parent="Spawns" unique_id=554389547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -6)
@@ -869,6 +662,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -6)
 
 [node name="EnemySpawn2" type="Marker3D" parent="Spawns" unique_id=1567087957]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 6)
+
+[node name="EnemySpawn3" type="Marker3D" parent="Spawns" unique_id=1786101720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9482403, 0, 6)
+
+[node name="EnemySpawn4" type="Marker3D" parent="Spawns" unique_id=1643296821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9482403, 0, -4.213316)
+
+[node name="EnemySpawn5" type="Marker3D" parent="Spawns" unique_id=1348727875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9972205, 0, -4.213316)
+
+[node name="EnemySpawn6" type="Marker3D" parent="Spawns" unique_id=894413101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.139393, 0, -6.082232)
+
+[node name="EnemySpawn7" type="Marker3D" parent="Spawns" unique_id=1393476606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.387085, 0, -2.097791)
+
+[node name="EnemySpawn8" type="Marker3D" parent="Spawns" unique_id=1605747299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.298965, 0, -2.097791)
+
+[node name="EnemySpawn9" type="Marker3D" parent="Spawns" unique_id=1157398405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1137886, 0, 4.0375023)
+
+[node name="EnemySpawn10" type="Marker3D" parent="Spawns" unique_id=736113809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.99831, 0, 4.0375023)
+
+[node name="EnemySpawn11" type="Marker3D" parent="Spawns" unique_id=832788766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022429943, 0, -6.0121803)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2026372955]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.3040314, 0)
@@ -896,3 +716,5 @@ transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -7.960292, 0.0017080307
 stream = ExtResource("8_cacf4")
 
 [node name="Health" parent="." unique_id=619866134 instance=ExtResource("9_68c31")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=186297154]

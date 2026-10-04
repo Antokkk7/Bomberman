@@ -9,6 +9,13 @@ enum Cell { EMPTY, SOLID, BLOCK }
 
 const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
+const PLAYER_SCENE: PackedScene = preload("res://Personnage/personnage.tscn")
+
+const HEALTH_SCENE: PackedScene = preload("res://Personnage/Health.tscn")
+
+## Distance minimale (en cases, Manhattan) entre un monstre et un spawn joueur
+const ENEMY_MIN_DISTANCE_FROM_PLAYER := 3
+
 ## Espacement des cases (= scène)
 @export var cell_size := 1.0
 ## Scène du monstre (par EnemySpawn)
@@ -33,6 +40,8 @@ var _player_spawns := {}  # joueur (1-2) -> cellule
 var _enemy_spawns: Array[Vector2i] = []
 var _enemies_alive := 0
 var _won := false
+var _health_p1: Health
+var _health_p2: Health
 
 @onready var _blocks_root: Node3D = $Blocks
 @onready var _spawns_root: Node3D = $Spawns
@@ -47,6 +56,7 @@ func _ready() -> void:
 	add_to_group("level")
 	add_child(BonusSpawner.new())
 	_scan_scene()
+	_setup_players()
 	spawn_enemies()
 	_setup_camera()
 	level_built.emit()
@@ -70,6 +80,49 @@ func _process(delta: float) -> void:
 		return
 	_update_camera(1.0 - exp(-follow_camera_smoothing * delta))
 
+func _setup_players() -> void:
+	_health_p1 = get_node_or_null("Health")
+
+	if _player:
+		_player.player_id = 1
+		_player.PV = _health_p1
+		_player.set_spawn_position(get_player_spawn_position(0))
+
+	if not GameMode.is_multiplayer:
+		return
+
+	# =========================
+	# HEALTH JOUEUR 2
+	# =========================
+
+	_health_p2 = HEALTH_SCENE.instantiate() as Control
+	_health_p2.name = "HealthP2"
+	_health_p2.player_label = "J2"
+
+	$UI.add_child(_health_p2)
+
+	_health_p2.position = Vector2(0, 60)
+	_health_p2.visible = true
+	_health_p2.z_index = 100
+
+	# =========================
+	# JOUEUR 2
+	# =========================
+
+	var player2 := PLAYER_SCENE.instantiate() as Player
+
+	if player2 == null:
+		push_error("Impossible de créer le joueur 2.")
+		return
+
+	player2.name = "Personnage2"
+	player2.player_id = 2
+	player2.PV = _health_p2
+
+	add_child(player2)
+
+	player2.scale = _player.scale
+	player2.set_spawn_position(get_player_spawn_position(1))
 
 # Caméra vers le joueur
 func _update_camera(weight: float) -> void:
@@ -131,17 +184,32 @@ func _scan_scene() -> void:
 		elif n.begins_with("EnemySpawn"):
 			_enemy_spawns.append(world_to_cell(child.global_position))
 
+	# DEBUG : à retirer une fois le problème réglé
+	print("LevelBlocs spawns joueurs : ", _player_spawns)
+	print("LevelBlocs spawns monstres : ", _enemy_spawns)
+
 
 func spawn_enemies() -> void:
 	if enemy_scene == null:
 		push_warning("LevelBlocs: enemy_scene n'est pas assignée")
 		return
 	for cell in _enemy_spawns:
+		if _is_too_close_to_player_spawn(cell):
+			push_warning("LevelBlocs: EnemySpawn en %s trop proche d'un spawn joueur, ignoré" % cell)
+			continue
 		var enemy := enemy_scene.instantiate() as Monstre
 		add_child(enemy)
 		enemy.global_position = cell_to_world(cell)
 		enemy.died.connect(_on_enemy_died)
 		_enemies_alive += 1
+
+
+func _is_too_close_to_player_spawn(cell: Vector2i) -> bool:
+	for p_cell in _player_spawns.values():
+		var d: Vector2i = (cell - p_cell).abs()
+		if d.x + d.y < ENEMY_MIN_DISTANCE_FROM_PLAYER:
+			return true
+	return false
 
 
 func _on_enemy_died() -> void:

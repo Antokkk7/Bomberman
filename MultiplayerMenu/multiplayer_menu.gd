@@ -19,7 +19,7 @@ func _input(event):
 
 		elif event.keycode == KEY_D:
 			$Player1/D.disabled = true
-		
+
 		elif event.keycode == KEY_A:
 			$Player1/A.disabled = true
 
@@ -35,31 +35,31 @@ func _input(event):
 
 		elif event.keycode == KEY_RIGHT:
 			$Player2/RightArrow.disabled = true
-			
+
 		elif event.keycode == KEY_ENTER:
 			$Player2/Enter.disabled = true
 
-
-		# Vérifie si les joueurs ont validé toutes leurs touches
 		check_ready()
 
 
 func check_ready():
-	if ($Player1/Z.disabled
-	and $Player1/Q.disabled
-	and $Player1/S.disabled
-	and $Player1/D.disabled
-	and $Player1/A.disabled):
-		player1_ready = true
+	player1_ready = (
+		$Player1/Z.disabled
+		and $Player1/Q.disabled
+		and $Player1/S.disabled
+		and $Player1/D.disabled
+		and $Player1/A.disabled
+	)
 
-	if ($Player2/UpArrow.disabled
-	and $Player2/LeftArrow.disabled
-	and $Player2/DownArrow.disabled
-	and $Player2/RightArrow.disabled
-	and $Player2/Enter.disabled):
-		player2_ready = true
-
+	player2_ready = (
+		$Player2/UpArrow.disabled
+		and $Player2/LeftArrow.disabled
+		and $Player2/DownArrow.disabled
+		and $Player2/RightArrow.disabled
+		and $Player2/Enter.disabled
+	)
 
 	# Les deux joueurs sont prêts
 	if player1_ready and player2_ready:
+		GameMode.is_multiplayer = true
 		get_tree().change_scene_to_file("res://level/level_blocs.tscn")

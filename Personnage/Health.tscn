@@ -30,3 +30,11 @@ texture = ExtResource("1_0lwkw")
 [node name="Heart3" type="TextureRect" parent="HBoxContainer" unique_id=1456824246]
 layout_mode = 2
 texture = ExtResource("1_0lwkw")
+
+[node name="Label" type="Label" parent="." unique_id=2014309313]
+layout_mode = 0
+offset_left = 19.0
+offset_right = 33.0
+offset_bottom = 23.0
+scale = Vector2(2, 2)
+text = "J1"

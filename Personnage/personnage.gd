@@ -15,13 +15,14 @@ class_name Player
 @export var invincibility_duration: float = 1.5
 ## Délai mort -> écran de défaite
 @export var defeat_delay: float = 1.0
+@export var player_id: int = 1
 
 var _camera: Camera3D = null
 var _anim: AnimationPlayer = null
 var _current_anim: String = ""
 var _action_anim_playing: bool = false
 var _is_moving: bool = false
-var _is_invincible: bool = false
+var _invincible_until_ms: int = 0
 var _target_position: Vector3
 var _bombs_available: int
 var _spawn_position: Vector3
@@ -58,6 +59,9 @@ func _ready() -> void:
 	else:
 		_spawn_position = global_transform.origin
 
+	# Protection dès l'apparition
+	_grant_invincibility(invincibility_duration)
+
 # Ramène sur l'axe de grille le plus proche
 func _snap_to_grid_axis(v: Vector3) -> Vector3:
 	v.y = 0
@@ -72,6 +76,20 @@ func _snap_position_to_grid(pos: Vector3) -> Vector3:
 		pos.y,
 		round(pos.z / cell_size) * cell_size
 	)
+
+func set_spawn_position(pos: Vector3) -> void:
+	var snapped := _snap_position_to_grid(pos)
+	global_position = snapped
+	_target_position = snapped
+	_spawn_position = snapped
+	_grant_invincibility(invincibility_duration)
+
+# Prolonge l'invincibilité sans jamais la raccourcir
+func _grant_invincibility(duration: float) -> void:
+	_invincible_until_ms = maxi(_invincible_until_ms, Time.get_ticks_msec() + int(duration * 1000.0))
+
+func _is_currently_invincible() -> bool:
+	return Time.get_ticks_msec() < _invincible_until_ms
 
 func _physics_process(delta: float) -> void:
 	if _is_won:
@@ -116,31 +134,64 @@ func _on_animation_finished(anim_name: StringName) -> void:
 func _update_animation() -> void:
 	if _action_anim_playing:
 		return
-	var wants_move := _is_moving \
-			or Input.is_action_pressed("move_up") or Input.is_action_pressed("move_down") \
-			or Input.is_action_pressed("move_left") or Input.is_action_pressed("move_right")
+
+	var wants_move := _is_moving
+
+	if player_id == 1:
+		wants_move = wants_move \
+			or Input.is_action_pressed("move_up") \
+			or Input.is_action_pressed("move_down") \
+			or Input.is_action_pressed("move_left") \
+			or Input.is_action_pressed("move_right")
+
+	elif player_id == 2:
+		wants_move = wants_move \
+			or Input.is_action_pressed("P2_up") \
+			or Input.is_action_pressed("P2_down") \
+			or Input.is_action_pressed("P2_left") \
+			or Input.is_action_pressed("P2_right")
+
 	_play_anim("Walk" if wants_move else "Idle")
 
 func _process_input() -> void:
 	var input_dir := Vector3.ZERO
 
-	if Input.is_action_pressed("move_up"):
-		input_dir = _dir_forward
-	elif Input.is_action_pressed("move_down"):
-		input_dir = -_dir_forward
-	elif Input.is_action_pressed("move_left"):
-		input_dir = -_dir_right
-	elif Input.is_action_pressed("move_right"):
-		input_dir = _dir_right
+	if player_id == 1:
+		# JOUEUR 1
+		if Input.is_action_pressed("move_up"):
+			input_dir = _dir_forward
+		elif Input.is_action_pressed("move_down"):
+			input_dir = -_dir_forward
+		elif Input.is_action_pressed("move_left"):
+			input_dir = -_dir_right
+		elif Input.is_action_pressed("move_right"):
+			input_dir = _dir_right
+
+		if Input.is_action_just_pressed("place_bomb"):
+			_place_bomb()
+
+		if Input.is_action_just_pressed("kick_bomb"):
+			_kick_bomb()
+
+	elif player_id == 2:
+		# JOUEUR 2
+		if Input.is_action_pressed("P2_up"):
+			input_dir = _dir_forward
+		elif Input.is_action_pressed("P2_down"):
+			input_dir = -_dir_forward
+		elif Input.is_action_pressed("P2_left"):
+			input_dir = -_dir_right
+		elif Input.is_action_pressed("P2_right"):
+			input_dir = _dir_right
+
+		if Input.is_action_just_pressed("P2_atk"):
+			_place_bomb()
+
+		if Input.is_action_just_pressed("P2_kick"):
+			_kick_bomb()
 
 	if input_dir != Vector3.ZERO:
 		_try_move(input_dir)
-
-	if Input.is_action_just_pressed("place_bomb"):
-		_place_bomb()
-
-	if Input.is_action_just_pressed("kick_bomb"):
-		_kick_bomb()
 
 func _try_move(direction: Vector3) -> void:
 	var destination := global_transform.origin + direction * cell_size
@@ -246,14 +297,13 @@ func add_extra_bomb() -> void:
 	_bombs_available += 1
 
 func take_damage(amount: int) -> void:
-	if _is_invincible or _is_dead or _is_won:
+	if _is_currently_invincible() or _is_dead or _is_won:
 		return
 
 	pv = max(pv - amount, 0)
 
-	var PV_Restant = get_tree().get_first_node_in_group("PV")
-	if PV_Restant:
-		PV_Restant.update_hearts(pv)
+	if PV:
+		PV.update_hearts(pv)
 
 	if pv > 0:
 		_play_action_anim("Damage")
@@ -276,7 +326,4 @@ func respawn() -> void:
 	_is_moving = false
 	global_transform.origin = _spawn_position
 	_target_position = _spawn_position
-
-	_is_invincible = true
-	await get_tree().create_timer(invincibility_duration).timeout
-	_is_invincible = false
+	_grant_invincibility(invincibility_duration)
