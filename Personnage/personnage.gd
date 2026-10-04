@@ -307,6 +307,7 @@ func take_damage(amount: int) -> void:
 
 	if pv > 0:
 		_play_action_anim("Damage")
+		respawn()
 	else:
 		_is_dead = true
 		_play_action_anim("GameOver")
