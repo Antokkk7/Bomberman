@@ -20,13 +20,13 @@ const ENEMY_MIN_DISTANCE_FROM_PLAYER := 3
 @export var cell_size := 1.0
 ## Scène du monstre (par EnemySpawn)
 @export var enemy_scene: PackedScene
-## Durée de l'animation Victory avant l'écran de victoire
-## Durée de l'anim Victory
+## Texture du joueur 2 (ex: bomberPlayer2_Bomber2.png)
+@export var player2_skin: Texture2D
+## Durée de l'anim Victory avant l'écran de victoire
 @export var victory_delay := 3.0
-## Mode solo : hauteur de la caméra qui suit le joueur
-## Solo : hauteur de la caméra
+## Solo : hauteur de la caméra qui suit le joueur
 @export var follow_camera_height := 6.0
-## Mode solo : nombre de cases visibles en hauteur avant que la caméra puisse bouge
+## Solo : nombre de cases visibles en hauteur avant que la caméra puisse bouger
 @export var follow_visible_rows := 8.0
 ## Vitesse de lissage du suivi
 @export var follow_camera_smoothing := 6.0
@@ -40,8 +40,8 @@ var _player_spawns := {}  # joueur (1-2) -> cellule
 var _enemy_spawns: Array[Vector2i] = []
 var _enemies_alive := 0
 var _won := false
-var _health_p1: Health
-var _health_p2: Health
+var _health_p1: Control
+var _health_p2: Control
 
 @onready var _blocks_root: Node3D = $Blocks
 @onready var _spawns_root: Node3D = $Spawns
@@ -81,6 +81,7 @@ func _process(delta: float) -> void:
 	_update_camera(1.0 - exp(-follow_camera_smoothing * delta))
 
 func _setup_players() -> void:
+	# Barre de vie du joueur 1
 	_health_p1 = get_node_or_null("Health")
 
 	if _player:
@@ -88,29 +89,20 @@ func _setup_players() -> void:
 		_player.PV = _health_p1
 		_player.set_spawn_position(get_player_spawn_position(0))
 
+	# En solo : on s'arrête ici
 	if not GameMode.is_multiplayer:
 		return
 
 	# =========================
-	# HEALTH JOUEUR 2
+	# BARRE DE VIE DU JOUEUR 2
 	# =========================
 
 	_health_p2 = HEALTH_SCENE.instantiate() as Control
 	_health_p2.name = "HealthP2"
-	_health_p2.player_label = "J2"
+	add_child(_health_p2)
 
-	$UI.add_child(_health_p2)
-
-	_health_p2.position = Vector2(0, 60)
-	_health_p2.visible = true
-	_health_p2.z_index = 100
-
-	# =========================
-	# JOUEUR 2
-	# =========================
-
+	# Joueur 2
 	var player2 := PLAYER_SCENE.instantiate() as Player
-
 	if player2 == null:
 		push_error("Impossible de créer le joueur 2.")
 		return
@@ -121,7 +113,15 @@ func _setup_players() -> void:
 
 	add_child(player2)
 
+	# Même taille que le joueur 1
 	player2.scale = _player.scale
+
+	# Skin différent pour le joueur 2
+	if player2_skin:
+		player2.apply_skin(player2_skin)
+	else:
+		push_warning("LevelBlocs: player2_skin n'est pas assigné, le joueur 2 a le skin du joueur 1")
+
 	player2.set_spawn_position(get_player_spawn_position(1))
 
 # Caméra vers le joueur
@@ -183,10 +183,6 @@ func _scan_scene() -> void:
 			_player_spawns[idx] = world_to_cell(child.global_position)
 		elif n.begins_with("EnemySpawn"):
 			_enemy_spawns.append(world_to_cell(child.global_position))
-
-	# DEBUG : à retirer une fois le problème réglé
-	print("LevelBlocs spawns joueurs : ", _player_spawns)
-	print("LevelBlocs spawns monstres : ", _enemy_spawns)
 
 
 func spawn_enemies() -> void:
@@ -324,6 +320,8 @@ func has_player_spawn(player_index: int) -> bool:
 
 
 func get_player_spawn_cell(player_index: int) -> Vector2i:
+	if not _player_spawns.has(player_index + 1):
+		push_warning("LevelBlocs: PlayerSpawn%d introuvable, spawn par défaut en (1,1)" % (player_index + 1))
 	return _player_spawns.get(player_index + 1, Vector2i(1, 1))
 
 

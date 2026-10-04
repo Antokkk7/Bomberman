@@ -78,10 +78,10 @@ func _snap_position_to_grid(pos: Vector3) -> Vector3:
 	)
 
 func set_spawn_position(pos: Vector3) -> void:
-	var snapped := _snap_position_to_grid(pos)
-	global_position = snapped
-	_target_position = snapped
-	_spawn_position = snapped
+	var snapped_pos := _snap_position_to_grid(pos)
+	global_position = snapped_pos
+	_target_position = snapped_pos
+	_spawn_position = snapped_pos
 	_grant_invincibility(invincibility_duration)
 
 # Prolonge l'invincibilité sans jamais la raccourcir
@@ -327,3 +327,20 @@ func respawn() -> void:
 	global_transform.origin = _spawn_position
 	_target_position = _spawn_position
 	_grant_invincibility(invincibility_duration)
+
+# Remplace la texture de ce joueur uniquement (les matériaux sont dupliqués,
+# donc le joueur 1 n'est pas affecté)
+func apply_skin(texture: Texture2D) -> void:
+	if texture == null:
+		return
+	for node in find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance := node as MeshInstance3D
+		if mesh_instance.mesh == null:
+			continue
+		for i in mesh_instance.mesh.get_surface_count():
+			var base_mat := mesh_instance.get_active_material(i) as BaseMaterial3D
+			if base_mat == null:
+				continue
+			var mat := base_mat.duplicate() as BaseMaterial3D
+			mat.albedo_texture = texture
+			mesh_instance.set_surface_override_material(i, mat)
